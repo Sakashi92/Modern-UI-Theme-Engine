@@ -1,0 +1,797 @@
+/* Modern UI & Theme Engine — Third-Party Plugin & Modal Themes */
+/* Tablesorter, Unraid Main & Unassigned Devices Tables */
+html.mte-active[data-mte-theme="1"] table.tablesorter,
+html.mte-active[data-mte-theme="1"] table.unraid,
+html.mte-active[data-mte-theme="1"] table.disk_status,
+html.mte-active[data-mte-theme="1"] table.share_status,
+html.mte-active[data-mte-theme="1"] table.usb_mounts,
+html.mte-active[data-mte-theme="1"] table.samba_mounts,
+html.mte-active[data-mte-theme="1"] table.usb_absent {
+    border: 1px solid var(--mte-border-subtle);
+    background-color: var(--mte-bg);
+}
+
+html.mte-active[data-mte-theme="1"] table.tablesorter thead tr th,
+html.mte-active[data-mte-theme="1"] table.unraid thead tr:first-child > td,
+html.mte-active[data-mte-theme="1"] table.usb_mounts thead tr:first-child td,
+html.mte-active[data-mte-theme="1"] table.samba_mounts thead tr:first-child td,
+html.mte-active[data-mte-theme="1"] table.usb_absent thead tr:first-child td {
+    background-color: var(--mte-surface-alt) !important;
+    color: var(--mte-text) !important;
+    border-bottom: 1px solid var(--mte-border) !important;
+}
+
+html.mte-active[data-mte-theme="1"] table.tablesorter tbody tr,
+html.mte-active[data-mte-theme="1"] table.unraid tbody tr,
+html.mte-active[data-mte-theme="1"] table.usb_mounts tbody tr,
+html.mte-active[data-mte-theme="1"] table.samba_mounts tbody tr,
+html.mte-active[data-mte-theme="1"] table.usb_absent tbody tr {
+    background-color: var(--mte-bg) !important;
+}
+
+html.mte-active[data-mte-theme="1"] table.tablesorter tbody tr:nth-child(even),
+html.mte-active[data-mte-theme="1"] table.unraid tbody tr:nth-child(even),
+html.mte-active[data-mte-theme="1"] table.usb_mounts tbody tr:nth-child(even),
+html.mte-active[data-mte-theme="1"] table.samba_mounts tbody tr:nth-child(even),
+html.mte-active[data-mte-theme="1"] table.usb_absent tbody tr:nth-child(even) {
+    background-color: var(--mte-surface) !important;
+}
+
+html.mte-active[data-mte-theme="1"] table.tablesorter tbody tr:hover td,
+html.mte-active[data-mte-theme="1"] table.unraid tbody tr:not(.tr_last):hover > td,
+html.mte-active[data-mte-theme="1"] table.usb_mounts tbody tr:not(.tr_last):hover > td,
+html.mte-active[data-mte-theme="1"] table.samba_mounts tbody tr:not(.tr_last):hover > td,
+html.mte-active[data-mte-theme="1"] table.usb_absent tbody tr:not(.tr_last):hover > td {
+    background-color: var(--mte-mana-dim) !important;
+}
+
+html.mte-active[data-mte-theme="1"] table.usb_mounts i.fa-cogs,
+html.mte-active[data-mte-theme="1"] table.usb_mounts i.fa-cog,
+html.mte-active[data-mte-theme="1"] table.samba_mounts i.fa-cogs,
+html.mte-active[data-mte-theme="1"] table.usb_absent i.fa-cogs,
+html.mte-active[data-mte-theme="1"] table.usb_absent i.fa-share-alt,
+html.mte-active[data-mte-theme="1"] .ud a {
+    color: var(--mte-mana);
+}
+
+/* SweetAlert2 (Unassigned Devices, Snapshots, Compose, USB Manager) */
+html.mte-active[data-mte-theme="1"] .swal2-popup {
+    background: var(--mte-surface) !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal2-title,
+html.mte-active[data-mte-theme="1"] .swal2-html-container {
+    color: var(--mte-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal2-input,
+html.mte-active[data-mte-theme="1"] .swal2-select,
+html.mte-active[data-mte-theme="1"] .swal2-textarea {
+    background: var(--mte-bg) !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal2-styled.swal2-confirm {
+    background: var(--mte-accent-strong) !important;
+    color: var(--mte-hover-btn-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal2-styled.swal2-cancel {
+    background: var(--mte-surface-alt) !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border) !important;
+}
+
+/* SweetAlert v2.1 (swal2(): Compose Manager, Unassigned Devices, Snapshots, USB Manager) */
+html.mte-active[data-mte-theme="1"] .swal-overlay {
+    background-color: rgba(4, 6, 8, 0.78) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal {
+    background-color: var(--mte-surface) !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border) !important;
+    border-top: 2px solid var(--mte-accent) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.78) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-title {
+    color: var(--mte-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-text,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-content {
+    color: var(--mte-text-muted) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-text strong,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-text b,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-content strong,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-content b {
+    color: var(--mte-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal font[color="red"] {
+    color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal font[color="green"] {
+    color: var(--mte-mana) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal input[type="text"].swal-content__input,
+html.mte-active[data-mte-theme="1"] .swal-modal input[type="password"].swal-content__input,
+html.mte-active[data-mte-theme="1"] .swal-modal input[type="url"].swal-content__input,
+html.mte-active[data-mte-theme="1"] .swal-modal input.swal-content__input,
+html.mte-active[data-mte-theme="1"] .swal-modal select.swal-content__input,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-content select,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-content__textarea {
+    background-color: var(--mte-bg) !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-content__input:focus,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-content select:focus,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-content__textarea:focus {
+    border-color: var(--mte-accent) !important;
+    box-shadow: 0 0 0 2px var(--mte-accent-dim) !important;
+    outline: none !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-content__input::placeholder,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-content__textarea::placeholder {
+    color: var(--mte-text-muted) !important;
+    opacity: 0.85;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-footer {
+    border-top: 1px solid var(--mte-border-subtle) !important;
+    background: transparent !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--confirm,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--danger {
+    background: var(--mte-accent-strong) !important;
+    background-color: var(--mte-accent-strong) !important;
+    background-image: none !important;
+    color: var(--mte-hover-btn-text) !important;
+    border: 1px solid var(--mte-accent) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button:not([disabled]):hover,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button:not([disabled]):active,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--confirm:not([disabled]):hover,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--confirm:not([disabled]):active,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--danger:not([disabled]):hover,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--danger:not([disabled]):active {
+    background: var(--mte-accent) !important;
+    background-color: var(--mte-accent) !important;
+    background-image: none !important;
+    color: var(--mte-hover-btn-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--cancel {
+    background: var(--mte-surface-alt) !important;
+    background-color: var(--mte-surface-alt) !important;
+    background-image: none !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--cancel:not([disabled]):hover,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--cancel:not([disabled]):active {
+    background: var(--mte-surface-alt) !important;
+    background-color: var(--mte-surface-alt) !important;
+    background-image: none !important;
+    border-color: var(--mte-accent) !important;
+    color: var(--mte-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button:focus,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--cancel:focus,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--danger:focus {
+    box-shadow: 0 0 0 2px var(--mte-accent-dim) !important;
+    outline: none !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button[disabled],
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--cancel[disabled],
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--danger[disabled] {
+    background: var(--mte-surface-alt) !important;
+    background-color: var(--mte-surface-alt) !important;
+    background-image: none !important;
+    color: var(--mte-text-muted) !important;
+    border-color: var(--mte-border-subtle) !important;
+    opacity: 0.5 !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--loading,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button--loading:not([disabled]):hover {
+    color: transparent !important;
+    background: var(--mte-accent-strong) !important;
+    background-color: var(--mte-accent-strong) !important;
+    background-image: none !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-button__loader div {
+    background-color: var(--mte-hover-btn-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--warning {
+    border-color: var(--mte-gold) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--warning__body,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--warning__dot {
+    background-color: var(--mte-gold) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--error {
+    border-color: var(--mte-status-crit) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--error__line {
+    background-color: var(--mte-status-crit) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--info {
+    border-color: var(--mte-mana) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--info::before,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--info::after {
+    background-color: var(--mte-mana) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--success {
+    border-color: var(--mte-status-ok) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--success__ring {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--success__line {
+    background-color: var(--mte-status-ok) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--success::before,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--success::after,
+html.mte-active[data-mte-theme="1"] .swal-modal .swal-icon--success__hide-corners {
+    background-color: var(--mte-surface) !important;
+}
+
+/* LXC Plugin Buttons Override */
+html.mte-active[data-mte-theme="1"] .lxc_container_button,
+html.mte-active[data-mte-theme="1"] .lxc-button,
+html.mte-active[data-mte-theme="1"] a.lxc-button {
+    color: var(--mte-gold) !important;
+    background: var(--button-background) !important;
+    background-size: var(--button-background-size) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .lxc_container_button:hover,
+html.mte-active[data-mte-theme="1"] .lxc-button:hover,
+html.mte-active[data-mte-theme="1"] a.lxc-button:hover {
+    color: var(--mte-hover-btn-text) !important;
+    background: var(--hover-button-background) !important;
+}
+
+/* LXC Config Editor, Log Dialog & Shadowbox Close/Body Theme */
+html.mte-active[data-mte-theme="1"] textarea#configEditor {
+    background-color: var(--mte-bg) !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border) !important;
+    border-radius: 8px !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+}
+
+html.mte-active[data-mte-theme="1"] button.logLine {
+    color: var(--mte-text) !important;
+    background: var(--mte-surface-alt) !important;
+    background-color: var(--mte-surface-alt) !important;
+    background-image: none !important;
+    background-size: auto !important;
+    border: 1px solid var(--mte-border) !important;
+    border-radius: 8px !important;
+}
+
+html.mte-active[data-mte-theme="1"] button.logLine:hover {
+    color: var(--mte-hover-btn-text) !important;
+    background: var(--mte-accent-strong) !important;
+    background-color: var(--mte-accent-strong) !important;
+    border-color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] #displaybox .boxed#contDescription,
+html.mte-active[data-mte-theme="1"] #displaybox .boxed#contRequires {
+    color: var(--mte-text) !important;
+    background-color: var(--mte-bg) !important;
+    border: 1px solid var(--mte-border-subtle) !important;
+    border-radius: 10px !important;
+    padding: 10px 12px !important;
+    display: block !important;
+    line-height: 1.5 !important;
+}
+
+/* Usage / Capacity & CPU / Disk Bars */
+html.mte-active[data-mte-theme="1"] .usage-bar,
+html.mte-active[data-mte-theme="1"] .usage-disk {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--mte-border-subtle);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+html.mte-active[data-mte-theme="1"] .usage-bar > span,
+html.mte-active[data-mte-theme="1"] .usage-disk > span:first-child {
+    background: var(--mte-accent-strong) !important;
+    border-radius: 3px;
+}
+
+html.mte-active[data-mte-theme="1"] .usage-disk > span:last-child {
+    color: var(--mte-text);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+html.mte-active[data-mte-theme="1"] .usage-bar > span.orange,
+html.mte-active[data-mte-theme="1"] .usage-bar > span.warning,
+html.mte-active[data-mte-theme="1"] .usage-disk > span.orangebar {
+    background: var(--mte-gold) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .usage-bar > span.red,
+html.mte-active[data-mte-theme="1"] .usage-bar > span.error,
+html.mte-active[data-mte-theme="1"] .usage-disk > span.redbar {
+    background: var(--mte-status-err) !important;
+}
+
+html.mte-active[data-mte-theme="1"] table.dashboard span.load {
+    color: var(--mte-status-ok);
+}
+
+
+/* ==========================================================================
+ * Community Applications (/Apps) Complete Theme Integration
+ * ========================================================================== */
+html.mte-active[data-mte-theme="1"] .ca_display_area,
+html.mte-active[data-mte-theme="1"] .mainArea {
+    background-color: transparent;
+    color: var(--mte-text);
+}
+
+html.mte-active[data-mte-theme="1"] .mobileMenu {
+    background-color: transparent !important;
+    border-right: none !important;
+}
+
+html.mte-active[data-mte-theme="1"] .menuItems {
+    background-color: var(--mte-surface) !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border-subtle) !important;
+    border-radius: 10px;
+    padding: 10px 8px 48px !important;
+    box-sizing: border-box;
+}
+
+html.mte-active[data-mte-theme="1"] ul.caMenu li.caMenuItem,
+html.mte-active[data-mte-theme="1"] .categoryMenu {
+    border-right: none !important;
+    background-color: transparent !important;
+    color: var(--mte-text);
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html.mte-active[data-mte-theme="1"] .menuItems hr {
+    border: none;
+    border-top: 1px solid var(--mte-border-subtle);
+    margin: 8px 4px;
+}
+
+html.mte-active[data-mte-theme="1"] .ca_category,
+html.mte-active[data-mte-theme="1"] .menuHeader {
+    color: var(--mte-text-muted);
+}
+
+html.mte-active[data-mte-theme="1"] ul.caMenu li.caMenuItem:hover,
+html.mte-active[data-mte-theme="1"] .ca_category:hover,
+html.mte-active[data-mte-theme="1"] .selectedMenu {
+    color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] ul.caMenu li.caMenuItem.selectedMenu {
+    background-color: var(--mte-accent-dim) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .searchAreaHolder {
+    background-color: var(--mte-bg);
+}
+
+html.mte-active[data-mte-theme="1"] .searchArea {
+    background-color: transparent;
+    align-items: center;
+    padding-top: 10px;
+    padding-bottom: 8px;
+}
+
+html.mte-active[data-mte-theme="1"] #searchFilter {
+    display: inline-flex !important;
+    align-items: stretch !important;
+    position: relative;
+    vertical-align: middle;
+}
+
+html.mte-active[data-mte-theme="1"] #searchFilter.menuShowing {
+    display: none !important;
+}
+
+html.mte-active[data-mte-theme="1"] #searchFilter .awesomplete {
+    display: flex !important;
+    flex: 1 1 auto;
+    align-items: stretch;
+    min-width: 0;
+    color: var(--mte-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] #searchBox {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    margin: 0 !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 12px !important;
+    line-height: 34px !important;
+    box-sizing: border-box !important;
+    background-color: var(--mte-surface) !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border) !important;
+    border-right: none !important;
+    border-radius: 6px 0 0 6px !important;
+    outline: none;
+}
+
+html.mte-active[data-mte-theme="1"] #searchBox::placeholder {
+    color: var(--mte-text-muted) !important;
+    opacity: 0.85;
+}
+
+html.mte-active[data-mte-theme="1"] #searchBox:focus {
+    border-color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] #searchFilter:focus-within .searchSubmit {
+    border-color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .searchSubmit {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    margin: 0 !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    background: var(--mte-surface-alt) !important;
+    color: var(--mte-accent) !important;
+    border: 1px solid var(--mte-border) !important;
+    border-left: 1px solid var(--mte-border-subtle) !important;
+    border-radius: 0 6px 6px 0 !important;
+    line-height: 1 !important;
+}
+
+html.mte-active[data-mte-theme="1"] .searchSubmit:hover {
+    background: var(--mte-accent-strong) !important;
+    color: var(--mte-hover-btn-text) !important;
+    border-color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .sidenav,
+html.mte-active[data-mte-theme="1"] #alternateView,
+html.mte-active[data-mte-theme="1"] #alternateView table {
+    background-color: var(--mte-surface) !important;
+    color: var(--mte-text) !important;
+    border-left: 1px solid var(--mte-border) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .popupDescription,
+html.mte-active[data-mte-theme="1"] .popupRepoDescription {
+    background: var(--mte-bg) !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border-subtle) !important;
+    border-radius: 10px !important;
+}
+
+html.mte-active[data-mte-theme="1"] .sortIcons {
+    color: var(--mte-text-muted) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .sortIcons.enabledIcon,
+html.mte-active[data-mte-theme="1"] .sortIcons:hover {
+    color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .homeMore {
+    color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .ca_holder,
+html.mte-active[data-mte-theme="1"] .ca_holderPopup {
+    background-color: var(--mte-surface) !important;
+    border: 1px solid var(--mte-border) !important;
+    border-radius: 8px;
+    box-shadow: inset 0 2px 0 var(--mte-border-strong);
+    color: var(--mte-text);
+}
+
+html.mte-active[data-mte-theme="1"] .ca_holder:hover {
+    background-color: var(--mte-surface-alt) !important;
+    border-color: var(--mte-accent) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 12px var(--mte-glow-color) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .ca_holderFav {
+    background-color: var(--mte-accent-dim) !important;
+    border-color: var(--mte-accent) !important;
+}
+
+/* Override CA's white Info / Support / Install / Actions pill buttons */
+html.mte-active[data-mte-theme="1"] .caButton,
+html.mte-active[data-mte-theme="1"] a.caButton,
+html.mte-active[data-mte-theme="1"] .ca_holder .caButton,
+html.mte-active[data-mte-theme="1"] .ca_holder a.caButton,
+html.mte-active[data-mte-theme="1"] .ca_holder .ca_href,
+html.mte-active[data-mte-theme="1"] .ca_holder .actionsButton,
+html.mte-active[data-mte-theme="1"] .ca_holder .actionsButtonContext,
+html.mte-active[data-mte-theme="1"] .ca_holder .supportButton,
+html.mte-active[data-mte-theme="1"] .ca_holder .supportButtonCardContext,
+html.mte-active[data-mte-theme="1"] .ca_holder .ca_button,
+html.mte-active[data-mte-theme="1"] .appIconsPopUp,
+html.mte-active[data-mte-theme="1"] .ca_holder .ca_applicationName ~ div a,
+html.mte-active[data-mte-theme="1"] .ca_holder .ca_bottomLine a {
+    background: var(--mte-surface-alt) !important;
+    background-color: var(--mte-surface-alt) !important;
+    background-image: none !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border) !important;
+    border-radius: 999px;
+}
+
+html.mte-active[data-mte-theme="1"] .caButton:hover,
+html.mte-active[data-mte-theme="1"] a.caButton:hover,
+html.mte-active[data-mte-theme="1"] .ca_holder .caButton:hover,
+html.mte-active[data-mte-theme="1"] .ca_holder a.caButton:hover,
+html.mte-active[data-mte-theme="1"] .ca_holder .ca_href:hover,
+html.mte-active[data-mte-theme="1"] .ca_holder .actionsButton:hover,
+html.mte-active[data-mte-theme="1"] .ca_holder .supportButton:hover,
+html.mte-active[data-mte-theme="1"] .ca_holder .ca_button:hover,
+html.mte-active[data-mte-theme="1"] .appIconsPopUp:hover {
+    background: var(--mte-accent-strong) !important;
+    background-image: none !important;
+    background-color: var(--mte-accent-strong) !important;
+    color: var(--mte-hover-btn-text) !important;
+    border-color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .ca_holder .ca_hr,
+html.mte-active[data-mte-theme="1"] .ca_hr {
+    border-color: var(--mte-border-subtle) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .ca_name,
+html.mte-active[data-mte-theme="1"] .ca_applicationName {
+    color: var(--mte-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .ca_author {
+    color: var(--mte-text-muted);
+}
+
+html.mte-active[data-mte-theme="1"] .ca_categories {
+    color: var(--mte-gold);
+}
+
+html.mte-active[data-mte-theme="1"] .ca_description {
+    color: var(--mte-text-muted);
+}
+
+html.mte-active[data-mte-header="1"] .spotlightIcon {
+    filter: var(--mte-logo-filter, none);
+}
+
+
+
+html.mte-active[data-mte-theme="1"] #sb-wrapper {
+    border: 1px solid var(--mte-border) !important;
+    border-top: 2px solid var(--mte-accent) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72) !important;
+}
+
+html.mte-active[data-mte-theme="1"] #sb-title,
+html.mte-active[data-mte-theme="1"] #sb-title-inner {
+    background: var(--mte-surface-alt) !important;
+    color: var(--mte-text) !important;
+    border-bottom: 1px solid var(--mte-border) !important;
+}
+
+html.mte-active[data-mte-theme="1"] #sb-body,
+html.mte-active[data-mte-theme="1"] #sb-body-inner {
+    background: var(--mte-surface) !important;
+    color: var(--mte-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .tooltipster-sidetip .tooltipster-box {
+    background: var(--mte-surface) !important;
+    background-image: none !important;
+    border: 1px solid var(--mte-border-strong) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .tooltipster-sidetip .tooltipster-content {
+    color: var(--mte-text) !important;
+    background: transparent !important;
+}
+
+html.mte-active[data-mte-theme="1"] .tooltipster-sidetip .tooltipster-arrow-background {
+    border-top-color: var(--mte-surface) !important;
+    border-bottom-color: var(--mte-surface) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .tooltipster-sidetip .tooltipster-arrow-border {
+    border-top-color: var(--mte-border-strong) !important;
+    border-bottom-color: var(--mte-border-strong) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .tooltipster-content input[type="button"],
+html.mte-active[data-mte-theme="1"] .tooltipster-content button {
+    background: var(--mte-surface-alt) !important;
+    background-image: none !important;
+    color: var(--mte-text) !important;
+    border: 1px solid var(--mte-border) !important;
+    border-radius: 8px !important;
+}
+
+/* Compose Manager & User Scripts Global Theming (Desktop & Mobile) */
+html.mte-active[data-mte-theme="1"] span.ca_nameEdit,
+html.mte-active[data-mte-theme="1"] span.ca_nameEdit i.fa-gear {
+    color: var(--mte-gold) !important;
+    transition: color 0.16s ease;
+}
+
+html.mte-active[data-mte-theme="1"] span.ca_nameEdit:hover,
+html.mte-active[data-mte-theme="1"] span.ca_nameEdit:hover i.fa-gear {
+    color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] td:has(.ca_nameEdit) font b > span,
+html.mte-active[data-mte-theme="1"] td font b span[style*="#ff8c2f" i],
+html.mte-active[data-mte-theme="1"] td font b span[style*="ff8c2f" i],
+html.mte-active[data-mte-theme="1"] td font b span[style*="#42ADFA" i],
+html.mte-active[data-mte-theme="1"] td font b span[style*="42ADFA" i] {
+    color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] span.ca_descEdit {
+    color: var(--mte-text-muted) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .combo-btn-group .dropdown-content {
+    background-color: var(--mte-surface) !important;
+    border: 1px solid var(--mte-border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65) !important;
+    overflow: hidden;
+}
+
+html.mte-active[data-mte-theme="1"] .combo-btn-group .dropdown-content a {
+    color: var(--mte-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .combo-btn-group .dropdown-content a:hover {
+    background-color: var(--mte-accent-dim) !important;
+    color: var(--mte-accent) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .combo-btn-group .combo-btn-group-right {
+    background: var(--button-background) !important;
+    color: var(--mte-text) !important;
+    border: var(--button-border) !important;
+}
+
+html.mte-active[data-mte-theme="1"] div.editing {
+    background: var(--mte-surface) !important;
+    border: 1px solid var(--mte-border) !important;
+    border-top: 2px solid var(--mte-accent) !important;
+    border-radius: 10px !important;
+    padding: 14px !important;
+    color: var(--mte-text) !important;
+}
+
+html.mte-active[data-mte-theme="1"] #itemEditor.ace_editor {
+    border: 1px solid var(--mte-border) !important;
+    border-radius: 8px !important;
+    background-color: var(--mte-bg) !important;
+}
+
+html.mte-active[data-mte-theme="1"] #itemEditor .ace_gutter {
+    background-color: var(--mte-surface-alt) !important;
+    color: var(--mte-text-muted) !important;
+    border-right: 1px solid var(--mte-border-subtle) !important;
+}
+
+html.mte-active[data-mte-theme="1"] .edit-stack-form .swal-footer .swal-button-container .swal-button {
+    margin: 6px !important;
+}
+
+html.mte-active[data-mte-theme="1"] ul.dropdown-menu,
+html.mte-active[data-mte-theme="1"] .dropdown-context {
+    background-color: var(--mte-surface);
+    border: 1px solid var(--mte-border);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+}
+
+html.mte-active[data-mte-theme="1"] ul.dropdown-menu > li > a {
+    color: var(--mte-text);
+}
+
+html.mte-active[data-mte-theme="1"] ul.dropdown-menu > li > a:hover,
+html.mte-active[data-mte-theme="1"] ul.dropdown-menu > li > a:focus {
+    background: var(--mte-accent-dim);
+    color: var(--mte-gold);
+}
+
+html.mte-active[data-mte-theme="1"] #guiSearchBox {
+    background-color: var(--mte-surface-alt);
+    color: var(--mte-text);
+    border: 1px solid var(--mte-border);
+}
+
+html.mte-active[data-mte-theme="1"] .awesomplete > ul {
+    background: var(--mte-surface);
+    color: var(--mte-text);
+    border: 1px solid var(--mte-border);
+}
+
+html.mte-active[data-mte-theme="1"] .awesomplete > ul > li[aria-selected="true"],
+html.mte-active[data-mte-theme="1"] .awesomplete > ul > li:hover {
+    background: var(--mte-accent-dim);
+    color: var(--mte-text);
+}
+
+html.mte-active[data-mte-theme="1"] .switch-button-background {
+    background-color: var(--mte-surface-alt);
+    border-color: var(--mte-border);
+}
+
+html.mte-active[data-mte-theme="1"] .switch-button-background.checked {
+    background-color: var(--mte-accent-strong);
+}
+
+html.mte-active[data-mte-theme="1"] label.checkbox input:checked ~ .checkmark {
+    background-color: var(--mte-accent-strong);
+    border-color: var(--mte-accent);
+}
+

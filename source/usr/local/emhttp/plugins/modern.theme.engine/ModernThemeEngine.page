@@ -1,0 +1,898 @@
+Menu="UserPreferences"
+Title="Modern UI & Theme Engine"
+Icon="fa-paint-brush"
+Tag="paint-brush"
+---
+<?php
+/* Copyright 2026, Patrick / Community Contributors
+ * 4-Tab Settings UI for Modern UI & Theme Engine.
+ */
+$mteDocroot = $docroot ?? ($_SERVER['DOCUMENT_ROOT'] ?: '/usr/local/emhttp');
+require_once "$mteDocroot/plugins/modern.theme.engine/include/presets.php";
+
+$cfg             = mte_load_config();
+$uiLang          = mte_resolve_lang($cfg);
+mte_current_lang($uiLang);
+$prependConflict = mte_detect_prepend_conflict();
+$csrfToken       = $var['csrf_token'] ?? '';
+$builtinPresets  = mte_builtin_presets_meta($uiLang);
+$customPresets   = mte_list_custom_presets();
+$effColors       = mte_effective_colors($cfg);
+$hasCustomColors = mte_has_custom_colors($cfg);
+$contrastVal     = mte_contrast_ratio($effColors['primary'], $effColors['surface']);
+$contrastOk      = $contrastVal >= 3.0;
+$navSlotChoices  = mte_allowed_nav_slots($uiLang);
+$selectedSlots   = explode(',', $cfg['MOBILE_NAV_SLOTS']);
+
+$presetColorMap = [];
+foreach (array_keys($builtinPresets) as $pk) {
+    $presetColorMap[$pk] = mte_preset_default_colors($pk);
+}
+
+$colorFields = [
+    'COLOR_BG'        => ['id' => 'mte-color-bg',        'val' => $effColors['bg'],        'label' => mte_t('color_bg_label'),        'hint' => mte_t('color_bg_hint')],
+    'COLOR_SURFACE'   => ['id' => 'mte-color-surface',   'val' => $effColors['surface'],   'label' => mte_t('color_surface_label'),   'hint' => mte_t('color_surface_hint')],
+    'COLOR_PRIMARY'   => ['id' => 'mte-color-primary',   'val' => $effColors['primary'],   'label' => mte_t('color_primary_label'),   'hint' => mte_t('color_primary_hint')],
+    'COLOR_SECONDARY' => ['id' => 'mte-color-secondary', 'val' => $effColors['secondary'], 'label' => mte_t('color_secondary_label'), 'hint' => mte_t('color_secondary_hint')],
+    'COLOR_LINK'      => ['id' => 'mte-color-link',      'val' => $effColors['link'],      'label' => mte_t('color_link_label'),      'hint' => mte_t('color_link_hint')],
+    'COLOR_STATUS_OK' => ['id' => 'mte-color-statusok',  'val' => $effColors['statusOk'],  'label' => mte_t('color_statusok_label'),  'hint' => mte_t('color_statusok_hint')],
+];
+
+$assetSlots = [
+    'banner_bg'     => ['title' => mte_t('asset_bg_title'),     'hint' => mte_t('asset_bg_hint')],
+    'banner_center' => ['title' => mte_t('asset_center_title'), 'hint' => mte_t('asset_center_hint')],
+    'watermark'     => ['title' => mte_t('asset_wm_title'),     'hint' => mte_t('asset_wm_hint')],
+];
+$assetUrls = [];
+foreach (array_keys($assetSlots) as $sKey) {
+    $af = mte_find_asset_file($sKey);
+    $assetUrls[$sKey] = $af !== null ? '/plugins/modern.theme.engine/include/asset.php?slot=' . $sKey . '&v=' . (int)@filemtime($af) : '';
+}
+?>
+<link type="text/css" rel="stylesheet" href="<?php autov('/plugins/modern.theme.engine/styles/settings.css') ?>">
+
+<div class="mte-settings-wrap">
+  <form id="mte-settings-form" onsubmit="return false;">
+    <input type="hidden" name="csrf_token" value="<?=mte_h($csrfToken)?>">
+
+    <div class="mte-panel">
+      <div class="mte-panel-header">
+        <div class="mte-panel-title-group">
+          <div class="mte-panel-logo"><i class="fa fa-paint-brush"></i></div>
+          <div>
+            <h2 class="mte-panel-title">Modern UI &amp; Theme Engine</h2>
+            <p class="mte-panel-subtitle"><?=mte_h(mte_t('subtitle'))?></p>
+          </div>
+        </div>
+        <div class="mte-panel-header-right">
+          <div class="mte-segmented mte-lang-switch" role="radiogroup" aria-label="<?=mte_h(mte_t('lang_switch_aria'))?>">
+            <?php foreach (['auto' => mte_t('lang_auto'), 'de' => mte_t('lang_de'), 'en' => mte_t('lang_en')] as $lVal => $lLabel):
+              $lActive = (($cfg['UI_LANG'] ?? 'auto') === $lVal);
+            ?>
+            <label class="mte-seg-btn <?=$lActive ? 'is-active' : ''?>">
+              <input type="radio" name="UI_LANG" value="<?=mte_h($lVal)?>" <?=$lActive ? 'checked' : ''?>>
+              <?=mte_h($lLabel)?>
+            </label>
+            <?php endforeach; ?>
+          </div>
+          <span class="mte-version-badge">v<?=mte_h(MTE_PLUGIN_VERSION)?></span>
+        </div>
+      </div>
+
+      <!-- Master Toggle -->
+      <div class="mte-master-box">
+        <div>
+          <div class="mte-master-label"><?=mte_h(mte_t('master_label'))?></div>
+          <div class="mte-master-note"><?=mte_h(mte_t('master_note_prefix'))?> <code>?notheme=1</code></div>
+        </div>
+        <label class="mte-switch" aria-label="<?=mte_h(mte_t('master_aria'))?>">
+          <input type="checkbox" id="mte-enabled" name="ENABLED" value="1" <?=$cfg['ENABLED'] === '1' ? 'checked' : ''?>>
+          <span class="mte-switch-track"></span>
+          <span class="mte-switch-state" id="mte-enabled-label"><?=mte_h(mte_t($cfg['ENABLED'] === '1' ? 'state_on' : 'state_off'))?></span>
+        </label>
+      </div>
+
+      <!-- 4-Tab Bar -->
+      <div class="mte-tab-bar" role="tablist" aria-label="<?=mte_h(mte_t('tab_bar_aria'))?>">
+        <button type="button" class="mte-tab-btn is-active" role="tab" aria-selected="true" data-mte-tab="presets">
+          <i class="fa fa-th-large"></i> <?=mte_h(mte_t('tab_presets'))?>
+        </button>
+        <button type="button" class="mte-tab-btn" role="tab" aria-selected="false" data-mte-tab="colors">
+          <i class="fa fa-sliders"></i> <?=mte_h(mte_t('tab_colors'))?>
+        </button>
+        <button type="button" class="mte-tab-btn" role="tab" aria-selected="false" data-mte-tab="header">
+          <i class="fa fa-picture-o"></i> <?=mte_h(mte_t('tab_header'))?>
+        </button>
+        <button type="button" class="mte-tab-btn" role="tab" aria-selected="false" data-mte-tab="mobile">
+          <i class="fa fa-mobile"></i> <?=mte_h(mte_t('tab_mobile'))?>
+        </button>
+      </div>
+
+      <!-- TAB 1: Presets & Module -->
+      <section class="mte-tab-pane is-active" data-mte-pane="presets">
+        <div class="mte-section-heading"><?=mte_h(mte_t('sec_modules'))?></div>
+        <div class="mte-options-list">
+          <?php
+          $modules = [
+              'MOD_THEME'  => ['id' => 'mte-mod-theme',  'title' => mte_t('mod_theme_title'),  'hint' => mte_t('mod_theme_hint')],
+              'MOD_HEADER' => ['id' => 'mte-mod-header', 'title' => mte_t('mod_header_title'), 'hint' => mte_t('mod_header_hint')],
+              'MOD_MOBILE' => ['id' => 'mte-mod-mobile', 'title' => mte_t('mod_mobile_title'), 'hint' => mte_t('mod_mobile_hint')],
+              'MOD_UX'     => ['id' => 'mte-mod-ux',     'title' => mte_t('mod_ux_title'),     'hint' => mte_t('mod_ux_hint')],
+          ];
+          foreach ($modules as $mKey => $mInfo):
+              $checked = ($cfg[$mKey] === '1');
+          ?>
+          <div class="mte-option-row">
+            <div>
+              <div class="mte-option-title"><?=mte_h($mInfo['title'])?></div>
+              <div class="mte-option-hint"><?=mte_h($mInfo['hint'])?></div>
+            </div>
+            <label class="mte-switch">
+              <input type="checkbox" id="<?=mte_h($mInfo['id'])?>" name="<?=mte_h($mKey)?>" value="1" <?=$checked ? 'checked' : ''?>>
+              <span class="mte-switch-track"></span>
+              <span class="mte-switch-state" data-switch-for="<?=mte_h($mInfo['id'])?>"><?=mte_h(mte_t($checked ? 'state_on' : 'state_off'))?></span>
+            </label>
+          </div>
+          <?php endforeach; ?>
+        </div>
+
+        <div class="mte-section-heading"><?=mte_h(mte_t('sec_presets'))?></div>
+        <div class="mte-preset-grid">
+          <?php foreach ($builtinPresets as $pKey => $pInfo):
+            $isSel = ($cfg['PRESET'] === $pKey);
+          ?>
+          <label class="mte-preset-card <?=$isSel ? 'is-selected' : ''?>" data-preset-card="<?=mte_h($pKey)?>">
+            <input type="radio" name="PRESET" value="<?=mte_h($pKey)?>" <?=$isSel ? 'checked' : ''?>>
+            <div class="mte-preset-banner-preview" style="background: linear-gradient(135deg, <?=mte_h($pInfo['colors'][0])?> 0%, <?=mte_h($pInfo['colors'][1])?> 140%);"></div>
+            <div class="mte-preset-meta">
+              <div>
+                <div class="mte-preset-name"><?=mte_h($pInfo['title'])?></div>
+                <div class="mte-preset-desc"><?=mte_h($pInfo['desc'])?></div>
+              </div>
+              <span class="mte-preset-active-pill"><?=mte_h(mte_t('preset_active_pill'))?></span>
+            </div>
+            <div class="mte-swatches">
+              <?php foreach ($pInfo['colors'] as $hex): ?>
+                <span class="mte-swatch" style="background-color:<?=mte_h($hex)?>;" title="<?=mte_h($hex)?>"></span>
+              <?php endforeach; ?>
+            </div>
+          </label>
+          <?php endforeach; ?>
+        </div>
+
+        <!-- JSON Export / Import / Custom Presets -->
+        <div class="mte-subcard">
+          <?php
+            $mteAssetCount = count(array_filter($assetUrls));
+            $mteAssetNoun  = mte_t($mteAssetCount === 1 ? 'noun_image_sg' : 'noun_image_pl');
+            $mteExportHref = '/plugins/modern.theme.engine/include/export.php' . ($mteAssetCount > 0 ? '?include_assets=1' : '');
+          ?>
+          <div class="mte-subcard-header">
+            <h3 class="mte-section-heading" style="margin:0;"><?=mte_h(mte_t('sec_community_presets'))?></h3>
+            <div class="mte-btn-group">
+              <a href="<?=$mteExportHref?>" id="mte-export-link" class="mte-btn-subtle" download>
+                <i class="fa fa-download"></i> <?=mte_h(mte_t('btn_export_preset'))?>
+              </a>
+              <label class="mte-btn-subtle" id="mte-import-file-btn">
+                <i class="fa fa-upload"></i> <?=mte_h(mte_t('btn_import_json'))?>
+                <input type="file" id="mte-import-file-input" class="mte-sr-file" accept=".json,application/json">
+              </label>
+            </div>
+          </div>
+          <label class="mte-export-opt">
+            <input type="checkbox" id="mte-export-include-assets" <?=$mteAssetCount > 0 ? 'checked' : ''?>>
+            <span><?=mte_h(mte_t('export_inc_assets', ['count' => $mteAssetCount, 'noun' => $mteAssetNoun]))?></span>
+          </label>
+          <div class="mte-custom-preset-bar">
+            <input type="text" id="mte-custom-preset-name" class="mte-text-input" maxlength="48" placeholder="<?=mte_h(mte_t('placeholder_preset_name'))?>">
+            <button type="button" id="mte-save-custom-preset-btn" class="mte-btn-subtle">
+              <i class="fa fa-bookmark"></i> <?=mte_h(mte_t('btn_save_custom'))?>
+            </button>
+          </div>
+          <?php if (!empty($customPresets)): ?>
+          <div class="mte-custom-preset-list">
+            <?php foreach ($customPresets as $slug => $cp):
+              $cpAssets = (int)($cp['assetCount'] ?? 0);
+              $cpNoun   = mte_t($cpAssets === 1 ? 'noun_image_sg' : 'noun_image_pl');
+            ?>
+            <div class="mte-custom-preset-item">
+              <div class="mte-swatches">
+                <?php foreach ($cp['colors'] as $ch): ?>
+                  <span class="mte-swatch" style="background-color:<?=mte_h($ch)?>;"></span>
+                <?php endforeach; ?>
+                <strong><?=mte_h($cp['title'])?></strong>
+                <?php if ($cpAssets > 0): ?>
+                  <span class="mte-preset-asset-badge"><i class="fa fa-picture-o"></i> <?=$cpAssets?> <?=mte_h($cpNoun)?></span>
+                <?php endif; ?>
+              </div>
+              <div class="mte-btn-group">
+                <button type="button" class="mte-btn-subtle mte-apply-custom-btn" data-slug="<?=mte_h($slug)?>"><?=mte_h(mte_t('btn_load'))?></button>
+                <button type="button" class="mte-btn-subtle mte-del-custom-btn" data-slug="<?=mte_h($slug)?>" title="<?=mte_h(mte_t('btn_delete'))?>"><i class="fa fa-trash-o"></i></button>
+              </div>
+            </div>
+            <?php endforeach; ?>
+          </div>
+          <?php endif; ?>
+        </div>
+      </section>
+
+      <!-- TAB 2: Farben & Stil -->
+      <section class="mte-tab-pane" data-mte-pane="colors">
+        <div class="mte-subcard">
+          <div class="mte-subcard-header">
+            <div class="mte-color-title-group">
+              <h3 class="mte-section-heading" style="margin:0;"><?=mte_h(mte_t('sec_colors_title'))?></h3>
+              <span id="mte-color-mode-pill" class="mte-color-badge <?=$hasCustomColors ? 'is-custom' : ''?>">
+                <?=mte_h(mte_t($hasCustomColors ? 'color_mode_custom' : 'color_mode_preset'))?>
+              </span>
+              <span id="mte-contrast-pill" class="mte-color-badge <?=$contrastOk ? '' : 'is-warn'?>">
+                <?=mte_h(mte_t('contrast_label', ['ratio' => number_format($contrastVal, 1), 'status' => $contrastOk ? 'OK' : mte_t('contrast_low')]))?>
+              </span>
+            </div>
+            <button type="button" id="mte-reset-colors-btn" class="mte-btn-subtle">
+              <i class="fa fa-undo"></i> <?=mte_h(mte_t('btn_reset_colors'))?>
+            </button>
+          </div>
+
+          <div class="mte-color-grid">
+            <?php foreach ($colorFields as $cKey => $cf): ?>
+            <div class="mte-color-card">
+              <label for="<?=mte_h($cf['id'])?>" class="mte-color-label"><?=mte_h($cf['label'])?></label>
+              <div class="mte-color-hint"><?=mte_h($cf['hint'])?></div>
+              <div class="mte-color-controls">
+                <input type="color" id="<?=mte_h($cf['id'])?>" class="mte-color-swatch" data-color-key="<?=mte_h($cKey)?>" value="<?=mte_h($cf['val'])?>">
+                <input type="text" class="mte-hex-input" maxlength="7" data-hex-for="<?=mte_h($cKey)?>" value="<?=mte_h($cf['val'])?>" aria-label="<?=mte_h($cKey)?> Hex">
+              </div>
+            </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
+
+        <div class="mte-options-list">
+          <?php
+          $segGroups = [
+              'RADIUS'     => ['label' => mte_t('opt_radius_label'),    'hint' => mte_t('opt_radius_hint'),    'opts' => ['sharp' => mte_t('opt_radius_sharp'), 'modern' => mte_t('opt_radius_modern'), 'soft' => mte_t('opt_radius_soft')]],
+              'GLOW'       => ['label' => mte_t('opt_glow_label'),      'hint' => mte_t('opt_glow_hint'),      'opts' => ['off' => mte_t('opt_glow_off'), 'subtle' => mte_t('opt_glow_subtle'), 'medium' => mte_t('opt_glow_medium')]],
+              'DENSITY'    => ['label' => mte_t('opt_density_label'),   'hint' => mte_t('opt_density_hint'),   'opts' => ['compact' => mte_t('opt_density_compact'), 'standard' => mte_t('opt_density_standard')]],
+              'ICON_STYLE' => ['label' => mte_t('opt_iconstyle_label'), 'hint' => mte_t('opt_iconstyle_hint'), 'opts' => ['off' => mte_t('opt_iconstyle_off'), 'mono' => mte_t('opt_iconstyle_mono'), 'accent' => mte_t('opt_iconstyle_accent')]],
+          ];
+          foreach ($segGroups as $sKey => $sInfo):
+          ?>
+          <div class="mte-option-row">
+            <div>
+              <div class="mte-option-title"><?=mte_h($sInfo['label'])?></div>
+              <div class="mte-option-hint"><?=mte_h($sInfo['hint'])?></div>
+            </div>
+            <div class="mte-segmented" role="radiogroup" aria-label="<?=mte_h($sInfo['label'])?>">
+              <?php foreach ($sInfo['opts'] as $oVal => $oLabel):
+                $active = ($cfg[$sKey] === $oVal);
+              ?>
+              <label class="mte-seg-btn <?=$active ? 'is-active' : ''?>">
+                <input type="radio" name="<?=mte_h($sKey)?>" value="<?=mte_h($oVal)?>" <?=$active ? 'checked' : ''?>>
+                <?=mte_h($oLabel)?>
+              </label>
+              <?php endforeach; ?>
+            </div>
+          </div>
+          <?php endforeach; ?>
+        </div>
+      </section>
+
+      <!-- TAB 3: Header & Banner -->
+      <section class="mte-tab-pane" data-mte-pane="header">
+        <div class="mte-options-list">
+          <div class="mte-option-row">
+            <div>
+              <div class="mte-option-title"><?=mte_h(mte_t('hdr_mode_label'))?></div>
+              <div class="mte-option-hint"><?=mte_h(mte_t('hdr_mode_hint'))?></div>
+            </div>
+            <select id="mte-header-mode" name="HEADER_MODE" class="mte-select">
+              <?php foreach (['stock' => mte_t('hdr_mode_stock'), 'gradient' => mte_t('hdr_mode_gradient'), 'image' => mte_t('hdr_mode_image'), 'split' => mte_t('hdr_mode_split')] as $hv => $hl): ?>
+                <option value="<?=mte_h($hv)?>" <?=$cfg['HEADER_MODE'] === $hv ? 'selected' : ''?>><?=mte_h($hl)?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div class="mte-option-row">
+            <div>
+              <div class="mte-option-title"><?=mte_h(mte_t('hdr_height_label'))?> <strong id="mte-height-val"><?=mte_h($cfg['HEADER_HEIGHT'])?> px</strong></div>
+              <div class="mte-option-hint"><?=mte_h(mte_t('hdr_height_hint'))?></div>
+            </div>
+            <input type="range" id="mte-header-height" name="HEADER_HEIGHT" min="60" max="140" value="<?=mte_h($cfg['HEADER_HEIGHT'])?>" class="mte-range">
+          </div>
+
+          <div class="mte-option-row">
+            <div>
+              <div class="mte-option-title"><?=mte_h(mte_t('hdr_overlay_label'))?> <strong id="mte-overlay-val"><?=mte_h($cfg['HEADER_OVERLAY'])?> %</strong></div>
+              <div class="mte-option-hint"><?=mte_h(mte_t('hdr_overlay_hint'))?></div>
+            </div>
+            <input type="range" id="mte-header-overlay" name="HEADER_OVERLAY" min="0" max="80" value="<?=mte_h($cfg['HEADER_OVERLAY'])?>" class="mte-range">
+          </div>
+
+          <div class="mte-option-row">
+            <div>
+              <div class="mte-option-title"><?=mte_h(mte_t('logo_tint_label'))?></div>
+              <div class="mte-option-hint"><?=mte_h(mte_t('logo_tint_hint'))?></div>
+            </div>
+            <select id="mte-logo-tint" name="LOGO_TINT" class="mte-select">
+              <?php foreach (['preset' => mte_t('logo_tint_preset'), 'none' => mte_t('logo_tint_none'), 'crimson' => mte_t('logo_tint_crimson'), 'emerald' => mte_t('logo_tint_emerald'), 'cyan' => mte_t('logo_tint_cyan'), 'amber' => mte_t('logo_tint_amber')] as $tv => $tl): ?>
+                <option value="<?=mte_h($tv)?>" <?=$cfg['LOGO_TINT'] === $tv ? 'selected' : ''?>><?=mte_h($tl)?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div class="mte-option-row">
+            <div>
+              <div class="mte-option-title"><?=mte_h(mte_t('wm_label'))?></div>
+              <div class="mte-option-hint"><?=mte_h(mte_t('wm_hint'))?></div>
+            </div>
+            <select id="mte-watermark" name="WATERMARK" class="mte-select">
+              <?php foreach (['off' => mte_t('wm_off'), 'geometric' => mte_t('wm_geometric'), 'custom' => mte_t('wm_custom')] as $wv => $wl): ?>
+                <option value="<?=mte_h($wv)?>" <?=$cfg['WATERMARK'] === $wv ? 'selected' : ''?>><?=mte_h($wl)?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+        </div>
+
+        <div class="mte-subcard">
+          <h3 class="mte-section-heading"><?=mte_h(mte_t('sec_assets'))?></h3>
+          <div class="mte-asset-grid">
+            <?php foreach ($assetSlots as $slot => $sInfo):
+              $existing = mte_find_asset_file($slot);
+            ?>
+            <div class="mte-asset-card" data-asset-slot="<?=mte_h($slot)?>">
+              <div class="mte-option-title"><?=mte_h($sInfo['title'])?></div>
+              <div class="mte-option-hint"><?=mte_h($sInfo['hint'])?></div>
+              <div class="mte-asset-status">
+                <?php if ($existing !== null): ?>
+                  <span class="mte-badge-ok"><?=mte_h(mte_t('asset_active'))?> <?=mte_h(basename($existing))?></span>
+                <?php else: ?>
+                  <span class="mte-badge-muted"><?=mte_h(mte_t('asset_none'))?></span>
+                <?php endif; ?>
+              </div>
+              <?php if ($existing !== null): ?>
+                <div class="mte-asset-preview" style="background-image:url('/plugins/modern.theme.engine/include/asset.php?slot=<?=mte_h($slot)?>&amp;v=<?=(int)@filemtime($existing)?>');"></div>
+              <?php endif; ?>
+              <div class="mte-btn-group">
+                <label class="mte-btn-subtle mte-asset-upload-btn">
+                  <i class="fa fa-upload"></i> <?=mte_h(mte_t('btn_upload'))?>
+                  <input type="file" class="mte-asset-file mte-sr-file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                </label>
+                <button type="button" class="mte-btn-subtle mte-asset-del-btn" <?=$existing === null ? 'disabled' : ''?>><i class="fa fa-trash-o"></i> <?=mte_h(mte_t('btn_remove'))?></button>
+              </div>
+            </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Mobile, UX & Sicherheit -->
+      <section class="mte-tab-pane" data-mte-pane="mobile">
+        <div class="mte-subcard">
+          <h3 class="mte-section-heading"><?=mte_h(mte_t('sec_bottom_bar'))?></h3>
+          <div class="mte-navslot-grid">
+            <?php for ($sIdx = 0; $sIdx < 4; $sIdx++):
+              $curSlot = $selectedSlots[$sIdx] ?? 'Dashboard';
+            ?>
+            <div class="mte-navslot-item">
+              <label for="mte-nav-slot-<?=$sIdx?>"><?=mte_h(mte_t('slot_label'))?> <?=$sIdx + 1?></label>
+              <select id="mte-nav-slot-<?=$sIdx?>" class="mte-select mte-nav-slot-select">
+                <?php foreach ($navSlotChoices as $nk => $nInfo): ?>
+                  <option value="<?=mte_h($nk)?>" <?=$curSlot === $nk ? 'selected' : ''?>><?=mte_h($nInfo['label'])?></option>
+                <?php endforeach; ?>
+              </select>
+            </div>
+            <?php endfor; ?>
+          </div>
+        </div>
+
+        <div class="mte-options-list">
+          <div class="mte-option-row">
+            <div>
+              <div class="mte-option-title"><?=mte_h(mte_t('ux_swal_title'))?></div>
+              <div class="mte-option-hint"><?=mte_h(mte_t('ux_swal_hint'))?></div>
+            </div>
+            <label class="mte-switch">
+              <input type="checkbox" id="mte-ux-swal" name="UX_SWAL_SCROLL" value="1" <?=$cfg['UX_SWAL_SCROLL'] === '1' ? 'checked' : ''?>>
+              <span class="mte-switch-track"></span>
+              <span class="mte-switch-state" data-switch-for="mte-ux-swal"><?=mte_h(mte_t($cfg['UX_SWAL_SCROLL'] === '1' ? 'state_on' : 'state_off'))?></span>
+            </label>
+          </div>
+
+          <div class="mte-option-row">
+            <div>
+              <div class="mte-option-title"><?=mte_h(mte_t('ux_tiles_title'))?></div>
+              <div class="mte-option-hint"><?=mte_h(mte_t('ux_tiles_hint'))?></div>
+            </div>
+            <label class="mte-switch">
+              <input type="checkbox" id="mte-ux-tiles" name="UX_TILE_ALIGN" value="1" <?=$cfg['UX_TILE_ALIGN'] === '1' ? 'checked' : ''?>>
+              <span class="mte-switch-track"></span>
+              <span class="mte-switch-state" data-switch-for="mte-ux-tiles"><?=mte_h(mte_t($cfg['UX_TILE_ALIGN'] === '1' ? 'state_on' : 'state_off'))?></span>
+            </label>
+          </div>
+
+          <div class="mte-option-row">
+            <div>
+              <div class="mte-option-title"><?=mte_h(mte_t('ux_toggle_title'))?></div>
+              <div class="mte-option-hint"><?=mte_h(mte_t('ux_toggle_hint'))?></div>
+            </div>
+            <label class="mte-switch">
+              <input type="checkbox" id="mte-show-toggle" name="SHOW_TOGGLE" value="1" <?=$cfg['SHOW_TOGGLE'] === '1' ? 'checked' : ''?>>
+              <span class="mte-switch-track"></span>
+              <span class="mte-switch-state" data-switch-for="mte-show-toggle"><?=mte_h(mte_t($cfg['SHOW_TOGGLE'] === '1' ? 'state_on' : 'state_off'))?></span>
+            </label>
+          </div>
+
+          <div class="mte-option-row">
+            <div>
+              <div class="mte-option-title"><?=mte_h(mte_t('ux_login_title'))?></div>
+              <div class="mte-option-hint">
+                <?=mte_h(mte_t('ux_login_hint'))?>
+                <?php if ($prependConflict !== null): ?>
+                  <br><strong style="color:var(--mte-accent, #d93848);"><?=mte_h(mte_t('ux_login_conflict', ['file' => $prependConflict]))?></strong>
+                <?php endif; ?>
+              </div>
+            </div>
+            <label class="mte-switch">
+              <input type="checkbox" id="mte-mod-login" name="MOD_LOGIN" value="1" <?=$cfg['MOD_LOGIN'] === '1' ? 'checked' : ''?>>
+              <span class="mte-switch-track"></span>
+              <span class="mte-switch-state" data-switch-for="mte-mod-login"><?=mte_h(mte_t($cfg['MOD_LOGIN'] === '1' ? 'state_on' : 'state_off'))?></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Actions -->
+      <div class="mte-panel-footer">
+        <div class="mte-btn-group">
+          <button type="button" id="mte-save-btn"><?=mte_h(mte_t('btn_apply'))?></button>
+          <button type="button" id="mte-reset-btn"><?=mte_h(mte_t('btn_reset_defaults'))?></button>
+        </div>
+        <div class="mte-backup-pill">
+          <i class="fa fa-check-circle"></i>
+          <?=mte_h(mte_t('integrity_prefix'))?> <a href="/Settings/ModernThemeEngine?notheme=1"><?=mte_h(mte_t('integrity_bypass'))?></a>
+        </div>
+      </div>
+
+      <div id="mte-status-msg" class="mte-status-msg" role="status" aria-live="polite"></div>
+    </div>
+  </form>
+</div>
+
+<script>
+(function() {
+  var $form = $('#mte-settings-form');
+  var $msg  = $('#mte-status-msg');
+  var csrf  = <?=json_encode($csrfToken)?>;
+  var I18N  = <?=json_encode(mte_settings_js_i18n($uiLang), JSON_UNESCAPED_UNICODE)?>;
+  var presetColors = <?=json_encode($presetColorMap)?>;
+  var assetUrls = <?=json_encode($assetUrls)?>;
+  var colorKeys = ['COLOR_BG', 'COLOR_SURFACE', 'COLOR_PRIMARY', 'COLOR_SECONDARY', 'COLOR_LINK', 'COLOR_STATUS_OK'];
+  var validTabs = ['presets', 'colors', 'header', 'mobile'];
+
+  function fmt(tpl, vars) {
+    var s = String(tpl || '');
+    if (vars) {
+      Object.keys(vars).forEach(function(k) {
+        s = s.replace('{' + k + '}', String(vars[k]));
+      });
+    }
+    return s;
+  }
+
+  function showStatus(ok, text) {
+    $msg.removeClass('is-ok is-err').addClass(ok ? 'is-ok' : 'is-err').text(text).show();
+  }
+
+  function activateTab(target, persist) {
+    if (validTabs.indexOf(target) === -1) return;
+    $('.mte-tab-btn').removeClass('is-active').attr('aria-selected', 'false');
+    $('.mte-tab-btn[data-mte-tab="' + target + '"]').addClass('is-active').attr('aria-selected', 'true');
+    $('.mte-tab-pane').removeClass('is-active');
+    $('.mte-tab-pane[data-mte-pane="' + target + '"]').addClass('is-active');
+    if (persist) {
+      try { sessionStorage.setItem('mte_active_tab', target); } catch (e) {}
+    }
+  }
+
+  function reloadPreservingState() {
+    try {
+      var curTab = $('.mte-tab-btn.is-active').data('mte-tab') || 'presets';
+      sessionStorage.setItem('mte_active_tab', String(curTab));
+      sessionStorage.setItem('mte_restore_scroll', String(Math.round(window.scrollY || window.pageYOffset || 0)));
+    } catch (e) {}
+    window.location.reload();
+  }
+
+  (function restoreSavedUiState() {
+    try {
+      var savedTab = sessionStorage.getItem('mte_active_tab');
+      if (savedTab && validTabs.indexOf(savedTab) !== -1) {
+        activateTab(savedTab, false);
+      }
+      var savedY = sessionStorage.getItem('mte_restore_scroll');
+      if (savedY !== null) {
+        sessionStorage.removeItem('mte_restore_scroll');
+        var y = parseInt(savedY, 10);
+        if (!isNaN(y) && y > 0) {
+          window.scrollTo(0, y);
+          if (window.requestAnimationFrame) {
+            window.requestAnimationFrame(function() { window.scrollTo(0, y); });
+          }
+          setTimeout(function() { window.scrollTo(0, y); }, 80);
+        }
+      }
+    } catch (e) {}
+  })();
+
+  function refreshLiveAssetPreview() {
+    var rootStyle = document.documentElement.style;
+    var wmUrl = assetUrls.watermark || '';
+    if (wmUrl) {
+      rootStyle.setProperty('--mte-custom-watermark', 'url("' + wmUrl + '")');
+    } else {
+      rootStyle.removeProperty('--mte-custom-watermark');
+    }
+    var wmMode = $('#mte-watermark').val() || 'off';
+    var modHdrOn = $('#mte-mod-header').is(':checked');
+    if (!modHdrOn || (wmMode === 'custom' && !wmUrl)) {
+      document.documentElement.dataset.mteWatermark = 'off';
+    } else {
+      document.documentElement.dataset.mteWatermark = wmMode;
+    }
+    var hMode = $('#mte-header-mode').val() || 'gradient';
+    var bgUrl = assetUrls.banner_bg || '';
+    var cUrl  = assetUrls.banner_center || '';
+    if (hMode === 'image' && (bgUrl || cUrl)) {
+      var sImg = bgUrl || cUrl;
+      rootStyle.setProperty('--customer-header-background-image', 'linear-gradient(180deg, var(--mte-header-overlay) 0%, var(--mte-header-overlay) 100%), url("' + sImg + '")', 'important');
+      rootStyle.setProperty('--mte-header-bg-size', '100% 100%, cover');
+      rootStyle.setProperty('--mte-header-bg-pos', 'center center, center center');
+      rootStyle.setProperty('--mte-header-bg-repeat', 'no-repeat, no-repeat');
+    } else if (hMode === 'split' && (cUrl || bgUrl)) {
+      var layers = ['linear-gradient(90deg, color-mix(in srgb, var(--mte-header-bg) 52%, transparent) 0%, transparent 18%, transparent 82%, color-mix(in srgb, var(--mte-header-bg) 52%, transparent) 100%)'];
+      var sizes  = ['100% 100%'];
+      var pos    = ['center center'];
+      var reps   = ['no-repeat'];
+      if (cUrl) {
+        layers.push('url("' + cUrl + '")');
+        sizes.push('auto 100%');
+        pos.push('center center');
+        reps.push('no-repeat');
+      }
+      if (bgUrl) {
+        layers.push('url("' + bgUrl + '")');
+        sizes.push('auto 100%');
+        pos.push('center center');
+        reps.push('repeat-x');
+      }
+      rootStyle.setProperty('--customer-header-background-image', layers.join(', '), 'important');
+      rootStyle.setProperty('--mte-header-bg-size', sizes.join(', '));
+      rootStyle.setProperty('--mte-header-bg-pos', pos.join(', '));
+      rootStyle.setProperty('--mte-header-bg-repeat', reps.join(', '));
+    }
+  }
+
+  function normalizeHex(raw) {
+    var v = (raw || '').trim().toLowerCase();
+    return /^#[0-9a-f]{6}$/.test(v) ? v : '';
+  }
+
+  function luminance(hex) {
+    var h = hex.replace('#', '');
+    var arr = [parseInt(h.substr(0,2),16)/255, parseInt(h.substr(2,2),16)/255, parseInt(h.substr(4,2),16)/255];
+    for (var i = 0; i < 3; i++) {
+      arr[i] = arr[i] <= 0.03928 ? arr[i]/12.92 : Math.pow((arr[i]+0.055)/1.055, 2.4);
+    }
+    return 0.2126*arr[0] + 0.7152*arr[1] + 0.0722*arr[2];
+  }
+
+  function updateContrastPill() {
+    var pHex = normalizeHex($('[data-color-key="COLOR_PRIMARY"]').val()) || '#d93848';
+    var sHex = normalizeHex($('[data-color-key="COLOR_SURFACE"]').val()) || '#14161a';
+    var l1 = luminance(pHex), l2 = luminance(sHex);
+    var ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    var ok = ratio >= 3.0;
+    $('#mte-contrast-pill')
+      .toggleClass('is-warn', !ok)
+      .text(fmt(I18N.contrastTpl, { ratio: ratio.toFixed(1), status: ok ? 'OK' : I18N.contrastLow }));
+  }
+
+  // 4-Tab switching
+  $form.on('click', '.mte-tab-btn', function() {
+    activateTab($(this).data('mte-tab'), true);
+  });
+
+  // Switch label sync
+  $form.on('change', 'input[type="checkbox"]', function() {
+    var id = $(this).attr('id');
+    var on = $(this).is(':checked');
+    if (id === 'mte-enabled') $('#mte-enabled-label').text(on ? I18N.stateOn : I18N.stateOff);
+    $('[data-switch-for="' + id + '"]').text(on ? I18N.stateOn : I18N.stateOff);
+  });
+
+  // Preset card sync
+  $form.on('change', 'input[name="PRESET"]', function() {
+    var val = $(this).val();
+    $('.mte-preset-card').removeClass('is-selected');
+    $('[data-preset-card="' + val + '"]').addClass('is-selected');
+    var defs = presetColors[val];
+    if (defs) {
+      colorKeys.forEach(function(k) {
+        $('[data-color-key="' + k + '"]').val(defs[k]);
+        $('[data-hex-for="' + k + '"]').val(defs[k]);
+      });
+      $('#mte-color-mode-pill').removeClass('is-custom').text(I18N.colorPreset);
+      updateContrastPill();
+    }
+  });
+
+  // Color picker & hex sync
+  $form.on('input change', '.mte-color-swatch', function() {
+    var k = $(this).data('color-key');
+    $('[data-hex-for="' + k + '"]').val($(this).val());
+    $('#mte-color-mode-pill').addClass('is-custom').text(I18N.colorCustom);
+    updateContrastPill();
+  });
+
+  $form.on('input change', '.mte-hex-input', function() {
+    var k = $(this).data('hex-for');
+    var hex = normalizeHex($(this).val());
+    if (hex) {
+      $('[data-color-key="' + k + '"]').val(hex);
+      $('#mte-color-mode-pill').addClass('is-custom').text(I18N.colorCustom);
+      updateContrastPill();
+    }
+  });
+
+  // Segmented controls & ranges
+  $form.on('change', '.mte-seg-btn input', function() {
+    var name = $(this).attr('name');
+    $('input[name="' + name + '"]').closest('.mte-seg-btn').removeClass('is-active');
+    $(this).closest('.mte-seg-btn').addClass('is-active');
+    if (name === 'ICON_STYLE') {
+      document.documentElement.dataset.mteIcons = $(this).val() || 'off';
+    }
+  });
+  $form.on('change', 'input[name="UI_LANG"]', function() {
+    var langVal = $(this).val() || 'auto';
+    postSettings({ csrf_token: csrf, action: 'save', UI_LANG: langVal }, I18N.langSwitching);
+  });
+  $('#mte-header-height').on('input', function() { $('#mte-height-val').text($(this).val() + ' px'); });
+  $('#mte-header-overlay').on('input', function() { $('#mte-overlay-val').text($(this).val() + ' %'); });
+  $('#mte-watermark, #mte-mod-header').on('change', refreshLiveAssetPreview);
+  $('#mte-export-include-assets').on('change', function() {
+    var base = '/plugins/modern.theme.engine/include/export.php';
+    $('#mte-export-link').attr('href', $(this).is(':checked') ? (base + '?include_assets=1') : base);
+  });
+
+  function postSettings(payload, okText) {
+    $('#mte-save-btn, #mte-reset-btn, #mte-reset-colors-btn').prop('disabled', true);
+    $.ajax({
+      url: '/plugins/modern.theme.engine/include/save.php',
+      method: 'POST',
+      dataType: 'json',
+      data: payload
+    })
+    .done(function(res) {
+      if (res && res.ok) {
+        showStatus(true, okText);
+        setTimeout(reloadPreservingState, 450);
+      } else {
+        showStatus(false, (res && res.error) ? res.error : I18N.saveFail);
+        $('#mte-save-btn, #mte-reset-btn, #mte-reset-colors-btn').prop('disabled', false);
+      }
+    })
+    .fail(function(xhr) {
+      var err = (xhr && xhr.responseJSON && xhr.responseJSON.error) ? xhr.responseJSON.error : I18N.netCsrf;
+      showStatus(false, err);
+      $('#mte-save-btn, #mte-reset-btn, #mte-reset-colors-btn').prop('disabled', false);
+    });
+  }
+
+  $('#mte-save-btn').on('click', function() {
+    var pKey = $('input[name="PRESET"]:checked').val() || 'obsidian_crimson';
+    var defs = presetColors[pKey] || presetColors.obsidian_crimson;
+    var slots = [];
+    $('.mte-nav-slot-select').each(function() { slots.push($(this).val()); });
+
+    var payload = {
+      csrf_token:       csrf,
+      action:           'save',
+      ENABLED:          $('#mte-enabled').is(':checked') ? '1' : '0',
+      MOD_THEME:        $('#mte-mod-theme').is(':checked') ? '1' : '0',
+      MOD_HEADER:       $('#mte-mod-header').is(':checked') ? '1' : '0',
+      MOD_MOBILE:       $('#mte-mod-mobile').is(':checked') ? '1' : '0',
+      MOD_UX:           $('#mte-mod-ux').is(':checked') ? '1' : '0',
+      MOD_LOGIN:        $('#mte-mod-login').is(':checked') ? '1' : '0',
+      PRESET:           pKey,
+      RADIUS:           $('input[name="RADIUS"]:checked').val() || 'modern',
+      GLOW:             $('input[name="GLOW"]:checked').val() || 'subtle',
+      DENSITY:          $('input[name="DENSITY"]:checked').val() || 'standard',
+      ICON_STYLE:       $('input[name="ICON_STYLE"]:checked').val() || 'off',
+      UI_LANG:          $('input[name="UI_LANG"]:checked').val() || 'auto',
+      HEADER_MODE:      $('#mte-header-mode').val() || 'gradient',
+      HEADER_HEIGHT:    $('#mte-header-height').val() || '90',
+      HEADER_OVERLAY:   $('#mte-header-overlay').val() || '45',
+      LOGO_TINT:        $('#mte-logo-tint').val() || 'preset',
+      WATERMARK:        $('#mte-watermark').val() || 'off',
+      MOBILE_NAV_SLOTS: slots.join(','),
+      UX_SWAL_SCROLL:   $('#mte-ux-swal').is(':checked') ? '1' : '0',
+      UX_TILE_ALIGN:    $('#mte-ux-tiles').is(':checked') ? '1' : '0',
+      SHOW_TOGGLE:      $('#mte-show-toggle').is(':checked') ? '1' : '0'
+    };
+    colorKeys.forEach(function(k) {
+      var hex = normalizeHex($('[data-color-key="' + k + '"]').val());
+      payload[k] = (hex && hex !== defs[k]) ? hex : '';
+    });
+    postSettings(payload, I18N.saving);
+  });
+
+  $('#mte-reset-colors-btn').on('click', function() {
+    postSettings({ csrf_token: csrf, action: 'reset_colors', PRESET: $('input[name="PRESET"]:checked').val() || 'obsidian_crimson' }, I18N.colorsReset);
+  });
+
+  $('#mte-reset-btn').on('click', function() {
+    postSettings({ csrf_token: csrf, action: 'reset' }, I18N.defaultsReset);
+  });
+
+  // Custom Preset Save / Apply / Delete & JSON Import
+  $('#mte-save-custom-preset-btn').on('click', function() {
+    var name = ($('#mte-custom-preset-name').val() || '').trim();
+    if (!name) { showStatus(false, I18N.enterPresetName); return; }
+    var inc = $('#mte-export-include-assets').is(':checked') ? '1' : '0';
+    postSettings({ csrf_token: csrf, action: 'save_custom_preset', preset_name: name, include_assets: inc }, I18N.customSaved);
+  });
+  $form.on('click', '.mte-apply-custom-btn', function() {
+    postSettings({ csrf_token: csrf, action: 'apply_custom_preset', slug: $(this).data('slug') }, I18N.customLoaded);
+  });
+  $form.on('click', '.mte-del-custom-btn', function() {
+    postSettings({ csrf_token: csrf, action: 'delete_custom_preset', slug: $(this).data('slug') }, I18N.customDeleted);
+  });
+
+  $('#mte-import-file-input').on('change', function() {
+    var input = this;
+    var file = input.files && input.files[0];
+    if (!file) return;
+    if (file.size <= 0 || file.size > 7 * 1024 * 1024) {
+      input.value = '';
+      showStatus(false, I18N.importTooBig);
+      if ($msg[0] && $msg[0].scrollIntoView) $msg[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    showStatus(true, I18N.importing);
+    var reader = new FileReader();
+    reader.onload = function() {
+      var body = new URLSearchParams({ csrf_token: csrf, json: String(reader.result || '') }).toString();
+      fetch('/plugins/modern.theme.engine/include/import.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-CSRF-TOKEN': csrf },
+        body: body
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          input.value = '';
+          if (res && res.ok) {
+            var extra = (res.assets_imported && res.assets_imported > 0) ? fmt(I18N.importExtra, { count: res.assets_imported }) : '';
+            showStatus(true, fmt(I18N.importOk, { name: res.name, extra: extra }));
+            setTimeout(reloadPreservingState, 450);
+          } else {
+            showStatus(false, (res && res.error) ? res.error : I18N.importFail);
+            if ($msg[0] && $msg[0].scrollIntoView) $msg[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        })
+        .catch(function() {
+          input.value = '';
+          showStatus(false, I18N.importErr);
+          if ($msg[0] && $msg[0].scrollIntoView) $msg[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    };
+    reader.onerror = function() {
+      input.value = '';
+      showStatus(false, I18N.fileReadErr);
+    };
+    reader.readAsText(file);
+  });
+
+  // Asset Upload / Delete (Base64 via application/x-www-form-urlencoded avoids Unraid Nginx multipart auth_request stalls)
+  $form.on('change', '.mte-asset-file', function() {
+    var input = this;
+    var $card = $(this).closest('.mte-asset-card');
+    var slot  = $card.data('asset-slot');
+    var file  = input.files && input.files[0];
+    if (!file || !slot) return;
+    if (file.size <= 0 || file.size > 2 * 1024 * 1024) {
+      input.value = '';
+      showStatus(false, fmt(I18N.imgSizeErr, { mb: (file.size / 1048576).toFixed(2) }));
+      if ($msg[0] && $msg[0].scrollIntoView) $msg[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+
+    var $delBtn = $card.find('.mte-asset-del-btn');
+    var wasDelDisabled = $delBtn.prop('disabled');
+    $delBtn.prop('disabled', true);
+    showStatus(true, I18N.uploading);
+
+    var reader = new FileReader();
+    reader.onload = function() {
+      var dataUrl = String(reader.result || '');
+      var comma = dataUrl.indexOf(',');
+      var b64 = comma !== -1 ? dataUrl.slice(comma + 1) : dataUrl;
+      var body = new URLSearchParams({
+        csrf_token: csrf,
+        action: 'upload',
+        slot: String(slot),
+        data_b64: b64
+      }).toString();
+
+      fetch('/plugins/modern.theme.engine/include/upload.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-CSRF-TOKEN': csrf },
+        body: body
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          input.value = '';
+          if (res && res.ok) {
+            assetUrls[slot] = res.url || '';
+            var $st = $card.find('.mte-asset-status').empty();
+            $('<span>', { 'class': 'mte-badge-ok', text: I18N.assetActive + ' ' + slot + '.' + (res.ext || 'png') }).appendTo($st);
+            var $pv = $card.find('.mte-asset-preview');
+            if (!$pv.length) {
+              $pv = $('<div>', { 'class': 'mte-asset-preview' }).insertAfter($st);
+            }
+            $pv.css('background-image', 'url("' + res.url + '")');
+            $delBtn.prop('disabled', false);
+            refreshLiveAssetPreview();
+            showStatus(true, I18N.uploadOk);
+          } else {
+            $delBtn.prop('disabled', wasDelDisabled);
+            showStatus(false, (res && res.error) ? res.error : I18N.uploadFail);
+            if ($msg[0] && $msg[0].scrollIntoView) $msg[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        })
+        .catch(function() {
+          input.value = '';
+          $delBtn.prop('disabled', wasDelDisabled);
+          showStatus(false, I18N.uploadNetErr);
+          if ($msg[0] && $msg[0].scrollIntoView) $msg[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    };
+    reader.onerror = function() {
+      input.value = '';
+      $delBtn.prop('disabled', wasDelDisabled);
+      showStatus(false, I18N.imgReadErr);
+    };
+    reader.readAsDataURL(file);
+  });
+  $form.on('click', '.mte-asset-del-btn', function() {
+    var $card = $(this).closest('.mte-asset-card');
+    var slot  = $card.data('asset-slot');
+    var $btn  = $(this);
+    $btn.prop('disabled', true);
+    fetch('/plugins/modern.theme.engine/include/upload.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-CSRF-TOKEN': csrf },
+      body: 'csrf_token=' + encodeURIComponent(csrf) + '&action=delete&slot=' + encodeURIComponent(slot)
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      if (res && res.ok) {
+        assetUrls[slot] = '';
+        var $st = $card.find('.mte-asset-status').empty();
+        $('<span>', { 'class': 'mte-badge-muted', text: I18N.assetNone }).appendTo($st);
+        $card.find('.mte-asset-preview').remove();
+        refreshLiveAssetPreview();
+        showStatus(true, I18N.removeOk);
+      } else {
+        $btn.prop('disabled', false);
+        showStatus(false, I18N.removeFail);
+      }
+    })
+    .catch(function() {
+      $btn.prop('disabled', false);
+      showStatus(false, I18N.removeNetErr);
+    });
+  });
+})();
+</script>

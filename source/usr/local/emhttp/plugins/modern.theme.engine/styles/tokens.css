@@ -1,0 +1,359 @@
+/* ==========================================================================
+ * Modern UI & Theme Engine — Semantic Design Tokens & 6 Neutral Presets
+ * Loaded whenever the plugin is active (independent of MOD_THEME).
+ * ========================================================================== */
+
+:root.mte-active,
+html.mte-active {
+    /* Neutral Matte Base Surface & Text Tokens */
+    --mte-bg: #0d0e11;
+    --mte-bg-deep: #090a0c;
+    --mte-surface: #14161a;
+    --mte-surface-alt: #1b1e24;
+    --mte-header-bg: #0d0e11;
+    --mte-nav-bg: #101216;
+    --mte-text: #e6e8ec;
+    --mte-text-muted: #8e94a0;
+
+    /* Primary & Secondary Accents (Obsidian Crimson defaults) */
+    --mte-accent: #d93848;
+    --mte-accent-strong: #b92334;
+    --mte-accent-dim: rgba(217, 56, 72, 0.14);
+    --mte-border: rgba(148, 155, 168, 0.16);
+    --mte-border-subtle: rgba(148, 155, 168, 0.10);
+    --mte-border-strong: rgba(217, 56, 72, 0.45);
+    --mte-glow-color: rgba(217, 56, 72, 0.16);
+    --mte-hover-btn-text: #ffffff;
+
+    --mte-gold: #c8b48a;
+    --mte-gold-dim: rgba(200, 180, 138, 0.12);
+    --mte-glow-gold: rgba(200, 180, 138, 0.14);
+    --mte-mana: #8ab4d8;
+
+    --mte-status-ok: #c8b48a;
+    --mte-status-warn: #d98a5f;
+    --mte-status-err: #d93848;
+    --mte-status-info: #8ab4d8;
+
+    /* Radii, Density & Header Geometry */
+    --mte-radius-sm: 6px;
+    --mte-radius-md: 8px;
+    --mte-radius-lg: 12px;
+    --mte-cell-pad-y: 8px;
+    --mte-cell-pad-x: 10px;
+    --mte-header-height: 90px;
+    --mte-header-overlay: rgba(0, 0, 0, 0.45);
+    --mte-logo-filter: none;
+
+    /* HSL Triplets for .unapi */
+    --mte-hsl-bg: 225 13% 6%;
+    --mte-hsl-surface: 220 13% 9%;
+    --mte-hsl-elevated: 220 14% 12%;
+    --mte-hsl-primary: 354 68% 54%;
+    --mte-hsl-primary-fg: 0 0% 98%;
+}
+
+/* Radius Presets */
+html.mte-active[data-mte-radius="sharp"] {
+    --mte-radius-sm: 2px;
+    --mte-radius-md: 4px;
+    --mte-radius-lg: 6px;
+}
+
+html.mte-active[data-mte-radius="soft"] {
+    --mte-radius-sm: 10px;
+    --mte-radius-md: 14px;
+    --mte-radius-lg: 18px;
+}
+
+/* Table Density Presets */
+html.mte-active[data-mte-density="compact"] {
+    --mte-cell-pad-y: 4px;
+    --mte-cell-pad-x: 7px;
+}
+
+/* 6 Neutral Built-in Preset Palettes */
+html.mte-active[data-mte-preset="emerald_forge"] {
+    --mte-accent: #1ea86b;
+    --mte-accent-strong: #158a57;
+    --mte-accent-dim: rgba(30, 168, 107, 0.14);
+    --mte-border-strong: rgba(207, 165, 76, 0.48);
+    --mte-glow-color: rgba(30, 168, 107, 0.14);
+    --mte-hover-btn-text: #09100e;
+    --mte-gold: #cfa54c;
+    --mte-gold-dim: rgba(207, 165, 76, 0.12);
+    --mte-mana: #6ba8d6;
+    --mte-status-ok: #1ea86b;
+    --mte-status-warn: #cfa54c;
+    --mte-status-info: #6ba8d6;
+    --mte-hsl-primary: 153 70% 39%;
+    --mte-hsl-primary-fg: 162 28% 5%;
+}
+
+html.mte-active[data-mte-preset="nord_steel"] {
+    --mte-bg: #0e1116;
+    --mte-bg-deep: #090b0f;
+    --mte-surface: #151921;
+    --mte-surface-alt: #1d222c;
+    --mte-header-bg: #0e1116;
+    --mte-nav-bg: #11151c;
+    --mte-accent: #3598cc;
+    --mte-accent-strong: #247ba8;
+    --mte-accent-dim: rgba(53, 152, 204, 0.14);
+    --mte-border-strong: rgba(212, 172, 88, 0.45);
+    --mte-glow-color: rgba(53, 152, 204, 0.14);
+    --mte-gold: #d4ac58;
+    --mte-mana: #7fb3d9;
+    --mte-status-ok: #3598cc;
+    --mte-status-warn: #d4ac58;
+    --mte-status-info: #7fb3d9;
+    --mte-hsl-primary: 201 60% 50%;
+}
+
+html.mte-active[data-mte-preset="oled_black"] {
+    --mte-bg: #000000;
+    --mte-bg-deep: #000000;
+    --mte-surface: #0b0c0f;
+    --mte-surface-alt: #13161c;
+    --mte-header-bg: #000000;
+    --mte-nav-bg: #07080a;
+    --mte-accent: #3b82f6;
+    --mte-accent-strong: #2563eb;
+    --mte-accent-dim: rgba(59, 130, 246, 0.14);
+    --mte-border-strong: rgba(161, 168, 181, 0.35);
+    --mte-glow-color: rgba(59, 130, 246, 0.14);
+    --mte-gold: #a1a8b5;
+    --mte-mana: #60a5fa;
+    --mte-status-ok: #22c55e;
+    --mte-status-info: #60a5fa;
+    --mte-hsl-bg: 0 0% 0%;
+    --mte-hsl-surface: 225 16% 5%;
+    --mte-hsl-primary: 217 91% 60%;
+}
+
+html.mte-active[data-mte-preset="amber_carbon"] {
+    --mte-bg: #0e0e10;
+    --mte-bg-deep: #08080a;
+    --mte-surface: #16171a;
+    --mte-surface-alt: #1e2024;
+    --mte-header-bg: #0e0e10;
+    --mte-nav-bg: #111215;
+    --mte-accent: #e07b28;
+    --mte-accent-strong: #bd6117;
+    --mte-accent-dim: rgba(224, 123, 40, 0.14);
+    --mte-border-strong: rgba(212, 180, 117, 0.45);
+    --mte-glow-color: rgba(224, 123, 40, 0.14);
+    --mte-gold: #d4b475;
+    --mte-mana: #e69d53;
+    --mte-status-ok: #34c77b;
+    --mte-status-info: #e69d53;
+    --mte-hsl-primary: 27 75% 52%;
+}
+
+html.mte-active[data-mte-preset="clean_slate"] {
+    --mte-bg: #111215;
+    --mte-bg-deep: #0b0c0e;
+    --mte-surface: #191b20;
+    --mte-surface-alt: #22252b;
+    --mte-header-bg: #111215;
+    --mte-nav-bg: #14161a;
+    --mte-accent: #6b8299;
+    --mte-accent-strong: #52677c;
+    --mte-accent-dim: rgba(107, 130, 153, 0.16);
+    --mte-border-strong: rgba(165, 176, 188, 0.38);
+    --mte-glow-color: rgba(107, 130, 153, 0.14);
+    --mte-gold: #a5b0bc;
+    --mte-mana: #8fb0d1;
+    --mte-status-ok: #38b87c;
+    --mte-status-info: #8fb0d1;
+    --mte-hsl-primary: 210 18% 51%;
+}
+
+/* Structural UX Polish Tokens (active even when MOD_THEME="0") */
+html.mte-active[data-mte-ux="1"] table.dashboard .tile-header.mte-legacy-tile-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+}
+
+html.mte-active[data-mte-ux="1"] table.dashboard .tile-header.mte-legacy-tile-header .tile-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+html.mte-active[data-mte-ux="1"] table.dashboard .tile-header.mte-legacy-tile-header .tile-header-right,
+html.mte-active[data-mte-ux="1"] table.dashboard .tile-header-right-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    flex: 0 0 auto;
+}
+
+html.mte-active[data-mte-ux="1"] table.dashboard .tile-header-right-controls > a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+html.mte-active[data-mte-ux="1"] .sweet-alert .mte-swal-jump-bottom {
+    position: absolute;
+    right: 24px;
+    bottom: 56px;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    min-height: 34px;
+    border-radius: 999px;
+    background: var(--mte-surface-alt, #1b1e24) !important;
+    background-image: none !important;
+    color: var(--mte-text, #e6e8ec) !important;
+    border: 1px solid var(--mte-accent, #d93848) !important;
+    font-size: 1.2rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6) !important;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+html.mte-active[data-mte-ux="1"] .sweet-alert .mte-swal-jump-bottom.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* Desktop /Settings & /Tools Icon Grid: prevent long compound labels from overlapping */
+@media (min-width: 768px) {
+    html.mte-active[data-mte-ux="1"] div.Panels,
+    html.mte-active[data-mte-theme="1"] div.Panels {
+        grid-template-columns: repeat(auto-fill, 152px) !important;
+        gap: 14px 10px !important;
+        align-items: start;
+    }
+
+    html.mte-active[data-mte-ux="1"] div.Panels .Panel,
+    html.mte-active[data-mte-theme="1"] div.Panels .Panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 98px;
+        overflow: hidden;
+    }
+
+    html.mte-active[data-mte-ux="1"] div.Panels .Panel > a,
+    html.mte-active[data-mte-theme="1"] div.Panels .Panel > a {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        padding: 6px 6px;
+        justify-items: center;
+    }
+
+    html.mte-active[data-mte-ux="1"] div.Panels .Panel .PanelText,
+    html.mte-active[data-mte-theme="1"] div.Panels .Panel .PanelText {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+        -webkit-hyphens: auto !important;
+        hyphens: auto !important;
+        line-height: 1.32 !important;
+        text-align: center !important;
+    }
+}
+
+/* Unified Settings & Tools Icon Styling (ICON_STYLE: mono / accent) */
+html.mte-active[data-mte-icons="mono"] div.Panels div.Panel img.PanelImg,
+html.mte-active[data-mte-icons="accent"] div.Panels div.Panel img.PanelImg {
+    filter: grayscale(1) brightness(1.22) contrast(1.12) !important;
+    border-radius: 6px !important;
+    object-fit: contain !important;
+    transition: filter 0.18s ease, transform 0.16s ease;
+}
+
+html.mte-active[data-mte-icons="mono"] div.Panels div.Panel i.PanelIcon {
+    color: var(--mte-text, #e6e8ec) !important;
+    transition: color 0.18s ease;
+}
+
+html.mte-active[data-mte-icons="accent"] div.Panels div.Panel i.PanelIcon {
+    color: var(--mte-accent, #d93848) !important;
+    transition: color 0.18s ease;
+}
+
+html.mte-active[data-mte-icons="accent"] div.Panels div.Panel img.PanelImg {
+    filter: grayscale(1) brightness(1.22) contrast(1.12) drop-shadow(0 0 1px var(--mte-accent, #d93848)) !important;
+}
+
+html.mte-active[data-mte-icons="mono"] div.Panels div.Panel > a:hover img.PanelImg {
+    filter: grayscale(1) brightness(1.32) contrast(1.14) !important;
+}
+
+@media (min-width: 768px) {
+    html.mte-active[data-mte-icons="mono"] div.Panels div.Panel > a,
+    html.mte-active[data-mte-icons="accent"] div.Panels div.Panel > a {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 8px !important;
+        padding: 8px 6px !important;
+    }
+
+    html.mte-active[data-mte-icons="mono"] div.Panels div.Panel > a > span,
+    html.mte-active[data-mte-icons="accent"] div.Panels div.Panel > a > span {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 52px !important;
+        height: 52px !important;
+        flex: 0 0 52px !important;
+        border-radius: var(--mte-radius-md, 10px) !important;
+        background: var(--mte-surface-alt, #1b1e24) !important;
+        border: 1px solid var(--mte-border-subtle, rgba(148, 155, 168, 0.14)) !important;
+        box-sizing: border-box !important;
+        transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+    }
+
+    html.mte-active[data-mte-icons="mono"] div.Panels div.Panel > a > span > i.PanelIcon,
+    html.mte-active[data-mte-icons="accent"] div.Panels div.Panel > a > span > i.PanelIcon {
+        font-size: 26px !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+    }
+
+    html.mte-active[data-mte-icons="mono"] div.Panels div.Panel > a > span > img.PanelImg,
+    html.mte-active[data-mte-icons="accent"] div.Panels div.Panel > a > span > img.PanelImg {
+        width: 28px !important;
+        height: 28px !important;
+        margin: 0 !important;
+    }
+
+    html.mte-active[data-mte-icons="mono"] div.Panels div.Panel > a:hover > span,
+    html.mte-active[data-mte-icons="accent"] div.Panels div.Panel > a:hover > span {
+        border-color: var(--mte-accent, #d93848) !important;
+        background: var(--mte-accent-dim, rgba(217, 56, 72, 0.14)) !important;
+        box-shadow: 0 0 12px var(--mte-glow-color, rgba(217, 56, 72, 0.18));
+        transform: translateY(-1px);
+    }
+}
+
+/* Accent badge override placed last so it applies cleanly on both Desktop & Mobile */
+html.mte-active[data-mte-icons="accent"] div.Panels div.Panel > a > span {
+    background: var(--mte-accent-dim, rgba(217, 56, 72, 0.12)) !important;
+    border-color: var(--mte-border-strong, rgba(217, 56, 72, 0.45)) !important;
+}

@@ -1,0 +1,248 @@
+Menu="Buttons:8"
+Title="Modern UI & Theme Engine"
+Icon="fa-paint-brush"
+Code="f1fc"
+---
+<?php
+/* Copyright 2026, Patrick / Community Contributors
+ * Modular <head> injector, ?notheme=1 emergency bypass & navbar quick-toggle.
+ */
+$mteDocroot = $docroot ?? ($_SERVER['DOCUMENT_ROOT'] ?: '/usr/local/emhttp');
+require_once "$mteDocroot/plugins/modern.theme.engine/include/config.php";
+
+$mteCfg        = mte_load_config();
+$mteLang       = mte_resolve_lang($mteCfg);
+mte_current_lang($mteLang);
+$mteBypass     = mte_is_bypass_active();
+$mteEnabled    = !$mteBypass && ($mteCfg['ENABLED'] === '1');
+$mteModTheme   = $mteEnabled && ($mteCfg['MOD_THEME'] === '1');
+$mteModHeader  = $mteEnabled && ($mteCfg['MOD_HEADER'] === '1');
+$mteModMobile  = $mteEnabled && ($mteCfg['MOD_MOBILE'] === '1');
+$mteModUx      = $mteEnabled && ($mteCfg['MOD_UX'] === '1');
+$mteShowToggle = ($mteCfg['SHOW_TOGGLE'] === '1');
+$mteCsrf       = $var['csrf_token'] ?? '';
+$mteEff        = mte_effective_colors($mteCfg);
+
+$mteBgAsset     = mte_find_asset_file('banner_bg');
+$mteCenterAsset = mte_find_asset_file('banner_center');
+$mteWmAsset     = mte_find_asset_file('watermark');
+$mteBgUrl       = $mteBgAsset ? '/plugins/modern.theme.engine/include/asset.php?slot=banner_bg&v=' . (int)@filemtime($mteBgAsset) : '';
+$mteCenterUrl   = $mteCenterAsset ? '/plugins/modern.theme.engine/include/asset.php?slot=banner_center&v=' . (int)@filemtime($mteCenterAsset) : '';
+$mteWmUrl       = $mteWmAsset ? '/plugins/modern.theme.engine/include/asset.php?slot=watermark&v=' . (int)@filemtime($mteWmAsset) : '';
+
+$mteNavSlotsAll = mte_allowed_nav_slots($mteLang);
+$mteChosenSlots = [];
+foreach (explode(',', $mteCfg['MOBILE_NAV_SLOTS']) as $slotKey) {
+    if (isset($mteNavSlotsAll[$slotKey])) {
+        $mteChosenSlots[] = $mteNavSlotsAll[$slotKey];
+    }
+}
+?>
+<?php if (!$mteShowToggle): ?>
+<style id="mte-hide-toggle">.nav-item.ModernThemeBootstrap{display:none!important;}</style>
+<?php endif; ?>
+<?php if ($mteEnabled): ?>
+<link type="text/css" rel="stylesheet" href="<?php autov('/plugins/modern.theme.engine/styles/tokens.css') ?>">
+<?php if ($mteModTheme): ?>
+<link type="text/css" rel="stylesheet" href="<?php autov('/plugins/modern.theme.engine/styles/theme-core.css') ?>">
+<link type="text/css" rel="stylesheet" href="<?php autov('/plugins/modern.theme.engine/styles/theme-plugins.css') ?>">
+<meta name="theme-color" content="<?=mte_h($mteEff['bg'])?>">
+<meta name="color-scheme" content="dark">
+<?php endif; ?>
+<?php if ($mteModMobile): ?>
+<link type="text/css" rel="stylesheet" href="<?php autov('/plugins/modern.theme.engine/styles/mobile.css') ?>">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<?php endif; ?>
+<?php
+  $mteHeaderHeight  = (int)$mteCfg['HEADER_HEIGHT'];
+  $mteOverlayAlpha  = number_format(((int)$mteCfg['HEADER_OVERLAY']) / 100.0, 2, '.', '');
+  $mteLogoFilter    = mte_resolve_logo_filter($mteCfg);
+  $mteHeaderMode    = $mteCfg['HEADER_MODE'];
+  $mteWatermarkMode = $mteCfg['WATERMARK'];
+?>
+<style id="mte-runtime-tokens">
+:root.mte-active,
+html.mte-active[data-mte-preset="<?=mte_h($mteCfg['PRESET'])?>"] {
+  --mte-bg: <?=mte_h($mteEff['bg'])?>;
+  --mte-bg-deep: <?=mte_h($mteEff['bgDeep'])?>;
+  --mte-surface: <?=mte_h($mteEff['surface'])?>;
+  --mte-surface-alt: <?=mte_h($mteEff['surfaceAlt'])?>;
+  --mte-header-bg: <?=mte_h($mteEff['headerBg'])?>;
+  --mte-nav-bg: <?=mte_h($mteEff['navBg'])?>;
+  --mte-accent: <?=mte_h($mteEff['primary'])?>;
+  --mte-accent-strong: <?=mte_h($mteEff['primaryStrong'])?>;
+  --mte-accent-dim: <?=mte_h($mteEff['primaryDim'])?>;
+  --mte-border-strong: <?=mte_h($mteEff['borderStrong'])?>;
+  --mte-glow-color: <?=mte_h($mteEff['primaryGlow'])?>;
+  --mte-hover-btn-text: <?=mte_h($mteEff['hoverText'])?>;
+  --mte-gold: <?=mte_h($mteEff['secondary'])?>;
+  --mte-gold-dim: <?=mte_h($mteEff['secondaryDim'])?>;
+  --mte-glow-gold: <?=mte_h($mteEff['secondaryGlow'])?>;
+  --mte-mana: <?=mte_h($mteEff['link'])?>;
+  --mte-status-info: <?=mte_h($mteEff['link'])?>;
+  --mte-status-ok: <?=mte_h($mteEff['statusOk'])?>;
+  --mte-hsl-bg: <?=mte_h($mteEff['hslBg'])?>;
+  --mte-hsl-surface: <?=mte_h($mteEff['hslSurface'])?>;
+  --mte-hsl-elevated: <?=mte_h($mteEff['hslElevated'])?>;
+  --mte-hsl-primary: <?=mte_h($mteEff['hslPrimary'])?>;
+  --mte-hsl-primary-fg: <?=mte_h($mteEff['hslPrimaryFg'])?>;
+  --mte-header-height: <?=$mteHeaderHeight?>px;
+  --mte-header-overlay: rgba(0, 0, 0, <?=$mteOverlayAlpha?>);
+  --mte-logo-filter: <?=mte_h($mteLogoFilter)?>;
+<?php if ($mteModHeader && $mteHeaderMode === 'gradient'): ?>
+  --customer-header-background-image:
+    linear-gradient(135deg, var(--mte-bg-deep) 0%, var(--mte-surface-alt) 55%, var(--mte-accent-strong) 165%) !important;
+  --mte-header-bg-size: 100% 100%;
+  --mte-header-bg-pos: center center;
+  --mte-header-bg-repeat: no-repeat;
+<?php elseif ($mteModHeader && $mteHeaderMode === 'image' && ($mteBgUrl !== '' || $mteCenterUrl !== '')):
+  $mteSingleImg = $mteBgUrl !== '' ? $mteBgUrl : $mteCenterUrl;
+?>
+  --customer-header-background-image:
+    linear-gradient(180deg, var(--mte-header-overlay) 0%, var(--mte-header-overlay) 100%),
+    url("<?=$mteSingleImg?>") !important;
+  --mte-header-bg-size: 100% 100%, cover;
+  --mte-header-bg-pos: center center, center center;
+  --mte-header-bg-repeat: no-repeat, no-repeat;
+<?php elseif ($mteModHeader && $mteHeaderMode === 'split' && ($mteCenterUrl !== '' || $mteBgUrl !== '')):
+  $mteLayers    = ['linear-gradient(90deg, color-mix(in srgb, var(--mte-header-bg) 52%, transparent) 0%, transparent 18%, transparent 82%, color-mix(in srgb, var(--mte-header-bg) 52%, transparent) 100%)'];
+  $mteSizes     = ['100% 100%'];
+  $mtePositions = ['center center'];
+  $mteRepeats   = ['no-repeat'];
+  if ($mteCenterUrl !== '') {
+      $mteLayers[]    = 'url("' . $mteCenterUrl . '")';
+      $mteSizes[]     = 'auto 100%';
+      $mtePositions[] = 'center center';
+      $mteRepeats[]   = 'no-repeat';
+  }
+  if ($mteBgUrl !== '') {
+      $mteLayers[]    = 'url("' . $mteBgUrl . '")';
+      $mteSizes[]     = 'auto 100%';
+      $mtePositions[] = 'center center';
+      $mteRepeats[]   = 'repeat-x';
+  }
+?>
+  --customer-header-background-image: <?=implode(', ', $mteLayers)?> !important;
+  --mte-header-bg-size: <?=implode(', ', $mteSizes)?>;
+  --mte-header-bg-pos: <?=implode(', ', $mtePositions)?>;
+  --mte-header-bg-repeat: <?=implode(', ', $mteRepeats)?>;
+<?php elseif ($mteModHeader && $mteHeaderMode !== 'stock'): ?>
+  --customer-header-background-image:
+    linear-gradient(135deg, var(--mte-bg-deep) 0%, var(--mte-surface-alt) 55%, var(--mte-accent-strong) 165%) !important;
+  --mte-header-bg-size: 100% 100%;
+  --mte-header-bg-pos: center center;
+  --mte-header-bg-repeat: no-repeat;
+<?php endif; ?>
+<?php if ($mteModHeader && $mteWatermarkMode === 'custom' && $mteWmUrl !== ''): ?>
+  --mte-custom-watermark: url("<?=$mteWmUrl?>");
+<?php endif; ?>
+}
+</style>
+<script>
+(function(){
+  var root = document.documentElement;
+  root.classList.add('mte-active');
+  root.dataset.mteTheme = <?=json_encode($mteModTheme ? '1' : '0')?>;
+  root.dataset.mteHeader = <?=json_encode($mteModHeader ? '1' : '0')?>;
+  root.dataset.mteHeaderMode = <?=json_encode($mteCfg['HEADER_MODE'])?>;
+  root.dataset.mteMobile = <?=json_encode($mteModMobile ? '1' : '0')?>;
+  root.dataset.mteUx = <?=json_encode($mteModUx ? '1' : '0')?>;
+  root.dataset.mtePreset = <?=json_encode($mteCfg['PRESET'])?>;
+  root.dataset.mteRadius = <?=json_encode($mteCfg['RADIUS'])?>;
+  root.dataset.mteGlow = <?=json_encode($mteCfg['GLOW'])?>;
+  root.dataset.mteDensity = <?=json_encode($mteCfg['DENSITY'])?>;
+  root.dataset.mteIcons = <?=json_encode($mteCfg['ICON_STYLE'])?>;
+<?php
+  $mteEffectiveWm = ($mteModHeader && !($mteWatermarkMode === 'custom' && $mteWmUrl === '')) ? $mteWatermarkMode : 'off';
+?>
+  root.dataset.mteWatermark = <?=json_encode($mteEffectiveWm)?>;
+})();
+window.MTE_CFG = <?=json_encode([
+    'csrf'         => $mteCsrf,
+    'enabled'      => true,
+    'modTheme'     => $mteModTheme,
+    'modHeader'    => $mteModHeader,
+    'modMobile'    => $mteModMobile,
+    'modUx'        => $mteModUx,
+    'preset'       => $mteCfg['PRESET'],
+    'lang'         => $mteLang,
+    'i18n'         => mte_frontend_i18n($mteLang),
+    'uxSwalScroll' => ($mteCfg['UX_SWAL_SCROLL'] === '1'),
+    'uxTileAlign'  => ($mteCfg['UX_TILE_ALIGN'] === '1'),
+    'navSlots'     => $mteChosenSlots,
+    'settingsUrl'  => '/Settings/ModernThemeEngine',
+    'customColors' => [
+        'primary'       => $mteEff['primary'],
+        'primaryStrong' => $mteEff['primaryStrong'],
+        'secondary'     => $mteEff['secondary'],
+        'link'          => $mteEff['link'],
+        'statusOk'      => $mteEff['statusOk'],
+        'chartTrack'    => $mteEff['chartTrack'],
+    ],
+], JSON_UNESCAPED_UNICODE)?>;
+</script>
+<?php if ($mteModTheme): ?>
+<script defer src="<?php autov('/plugins/modern.theme.engine/scripts/theme-charts.js') ?>"></script>
+<?php endif; ?>
+<?php if ($mteModUx): ?>
+<script defer src="<?php autov('/plugins/modern.theme.engine/scripts/ux-polish.js') ?>"></script>
+<?php endif; ?>
+<?php if ($mteModMobile): ?>
+<script src="<?php autov('/plugins/modern.theme.engine/scripts/mobile-tables.js') ?>"></script>
+<script src="<?php autov('/plugins/modern.theme.engine/scripts/mobile-shell.js') ?>"></script>
+<?php endif; ?>
+<?php endif; ?>
+<script>
+(function(){
+  var mteEnabled = <?=$mteEnabled ? 'true' : 'false'?>;
+  var mteCsrf = <?=json_encode($mteCsrf)?>;
+  var mteTipOn = <?=json_encode(mte_t('toggle_tip_on', [], $mteLang), JSON_UNESCAPED_UNICODE)?>;
+  var mteTipOff = <?=json_encode(mte_t('toggle_tip_off', [], $mteLang), JSON_UNESCAPED_UNICODE)?>;
+  var mteBusy = false;
+
+  window.ModernThemeBootstrap = function(ev) {
+    var e = ev || window.event;
+    if (e && e.shiftKey) {
+      window.location.href = '/Settings/ModernThemeEngine';
+      return false;
+    }
+    if (mteBusy) return false;
+    mteBusy = true;
+
+    fetch('/plugins/modern.theme.engine/include/toggle.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        'X-CSRF-TOKEN': mteCsrf
+      },
+      body: 'csrf_token=' + encodeURIComponent(mteCsrf)
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data && data.ok) {
+        window.location.reload();
+      } else {
+        mteBusy = false;
+        window.location.href = '/Settings/ModernThemeEngine';
+      }
+    })
+    .catch(function() {
+      mteBusy = false;
+      window.location.href = '/Settings/ModernThemeEngine';
+    });
+    return false;
+  };
+
+  if (window.jQuery) {
+    window.jQuery(function() {
+      var $btn = window.jQuery('.nav-item.ModernThemeBootstrap');
+      if (!$btn.length) return;
+      $btn.toggleClass('mte-toggle-on', mteEnabled).toggleClass('mte-toggle-off', !mteEnabled);
+      var tip = mteEnabled ? mteTipOn : mteTipOff;
+      $btn.find('a').attr('title', tip);
+    });
+  }
+})();
+</script>

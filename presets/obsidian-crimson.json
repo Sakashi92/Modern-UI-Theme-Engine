@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "name": "Obsidian Crimson",
+  "author": "Modern UI & Theme Engine",
+  "colors": {
+    "bg": "#0d0e11",
+    "surface": "#14161a",
+    "primary": "#d93848",
+    "secondary": "#c8b48a",
+    "link": "#8ab4d8",
+    "status_ok": "#c8b48a"
+  },
+  "style": {
+    "radius": "modern",
+    "glow": "subtle",
+    "density": "standard",
+    "icon_style": "off"
+  },
+  "header": {
+    "mode": "gradient",
+    "height": 90,
+    "overlay_opacity": 45,
+    "logo_tint": "preset",
+    "watermark": "off"
+  }
+}

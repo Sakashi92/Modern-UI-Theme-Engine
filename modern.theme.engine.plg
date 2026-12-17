@@ -1,0 +1,155 @@
+<?xml version='1.0' standalone='yes'?>
+<!DOCTYPE PLUGIN [
+<!ENTITY name      "modern.theme.engine">
+<!ENTITY author    "Patrick / Community Contributors">
+<!ENTITY version   "0.1">
+<!ENTITY launch    "Settings/ModernThemeEngine">
+<!ENTITY pluginURL "https://raw.githubusercontent.com/Sakashi92/Modern-UI-Theme-Engine/main/modern.theme.engine.plg">
+<!ENTITY pkgURL    "https://github.com/Sakashi92/Modern-UI-Theme-Engine/releases/download/&version;/&name;-&version;-x86_64-1.txz">
+]>
+
+<PLUGIN name="&name;"
+        author="&author;"
+        version="&version;"
+        launch="&launch;"
+        pluginURL="&pluginURL;"
+        support="https://github.com/Sakashi92/Modern-UI-Theme-Engine/issues"
+        min="7.3.0"
+        icon="fa-paint-brush">
+
+<!-- Pre-install: Ensure persistent flash directory and default config (preserving existing user settings) -->
+<FILE Run="/bin/bash">
+<INLINE>
+CFG_DIR="/boot/config/plugins/&name;"
+CFG_FILE="${CFG_DIR}/&name;.cfg"
+mkdir -p "${CFG_DIR}" "${CFG_DIR}/assets" "${CFG_DIR}/presets"
+
+if [ ! -f "${CFG_FILE}" ]; then
+cat &lt;&lt;'EOF' &gt; "${CFG_FILE}"
+ENABLED="1"
+MOD_THEME="1"
+MOD_HEADER="1"
+MOD_MOBILE="1"
+MOD_UX="1"
+MOD_LOGIN="0"
+PRESET="obsidian_crimson"
+COLOR_BG=""
+COLOR_SURFACE=""
+COLOR_PRIMARY=""
+COLOR_SECONDARY=""
+COLOR_LINK=""
+COLOR_STATUS_OK=""
+RADIUS="modern"
+GLOW="subtle"
+DENSITY="standard"
+ICON_STYLE="off"
+HEADER_MODE="gradient"
+HEADER_HEIGHT="90"
+HEADER_OVERLAY="45"
+LOGO_TINT="preset"
+WATERMARK="off"
+MOBILE_NAV_SLOTS="Dashboard,Main,Docker,Shares"
+UX_SWAL_SCROLL="1"
+UX_TILE_ALIGN="1"
+SHOW_TOGGLE="1"
+UI_LANG="auto"
+EOF
+fi
+</INLINE>
+</FILE>
+
+<!-- Install Slackware TXZ package -->
+<FILE Name="/boot/config/plugins/&name;/&name;-&version;-x86_64-1.txz" Run="upgradepkg --install-new">
+<URL>&pkgURL;</URL>
+<SHA256>896a0040bb002b1686dea9f53722ce08985d911381269bffd845f1efe855b6ae</SHA256>
+</FILE>
+
+<!-- Post-install: Clean older packages safely and synchronize opt-in /etc/php.d/mte_login.ini -->
+<FILE Run="/bin/bash">
+<INLINE>
+CFG_DIR="/boot/config/plugins/&name;"
+CFG_FILE="${CFG_DIR}/&name;.cfg"
+CUR_PKG="${CFG_DIR}/&name;-&version;-x86_64-1.txz"
+LOGIN_INI="/etc/php.d/mte_login.ini"
+LOGIN_PHP="/usr/local/emhttp/plugins/&name;/include/login_theme.php"
+
+for pkg in "${CFG_DIR}/&name;-"*.txz; do
+    [ -e "$pkg" ] || continue
+    if [ "$pkg" != "$CUR_PKG" ]; then
+        rm -f "$pkg"
+    fi
+done
+
+WANT_LOGIN="0"
+if [ -f "${CFG_FILE}" ] &amp;&amp; grep -q '^ENABLED="1"$' "${CFG_FILE}" &amp;&amp; grep -q '^MOD_LOGIN="1"$' "${CFG_FILE}"; then
+    WANT_LOGIN="1"
+fi
+
+CHANGED=0
+if [ "$WANT_LOGIN" = "1" ] &amp;&amp; [ -f "${LOGIN_PHP}" ]; then
+    CONFLICT=0
+    for ini in /etc/php.d/*.ini; do
+        [ -f "$ini" ] || continue
+        [ "$ini" = "${LOGIN_INI}" ] &amp;&amp; continue
+        if grep -Eq '^[[:space:]]*auto_prepend_file[[:space:]]*=' "$ini"; then
+            CONFLICT=1
+            break
+        fi
+    done
+    if [ "$CONFLICT" = "0" ]; then
+        DESIRED="auto_prepend_file = ${LOGIN_PHP}"
+        CUR_VAL=""
+        [ -f "${LOGIN_INI}" ] &amp;&amp; CUR_VAL="$(cat "${LOGIN_INI}" 2&gt;/dev/null)"
+        if [ "$CUR_VAL" != "$DESIRED" ]; then
+            printf '%s\n' "$DESIRED" &gt; "${LOGIN_INI}"
+            CHANGED=1
+        fi
+    fi
+else
+    if [ -f "${LOGIN_INI}" ]; then
+        rm -f "${LOGIN_INI}"
+        CHANGED=1
+    fi
+fi
+
+if [ "$CHANGED" = "1" ] &amp;&amp; [ -r /var/run/php-fpm.pid ]; then
+    FPM_PID="$(cat /var/run/php-fpm.pid 2&gt;/dev/null)"
+    [ -n "$FPM_PID" ] &amp;&amp; kill -USR2 "$FPM_PID" 2&gt;/dev/null || true
+fi
+
+echo ""
+echo "-----------------------------------------------------------"
+echo " &name; (&version;) erfolgreich installiert."
+echo "-----------------------------------------------------------"
+echo ""
+</INLINE>
+</FILE>
+
+<!-- Remove plugin files cleanly (preserving user config, presets & uploaded assets in /boot/config/plugins/&name;) -->
+<FILE Run="/bin/bash" Method="remove">
+<INLINE>
+LOGIN_INI="/etc/php.d/mte_login.ini"
+CHANGED=0
+if [ -f "${LOGIN_INI}" ]; then
+    rm -f "${LOGIN_INI}"
+    CHANGED=1
+fi
+if [ "$CHANGED" = "1" ] &amp;&amp; [ -r /var/run/php-fpm.pid ]; then
+    FPM_PID="$(cat /var/run/php-fpm.pid 2&gt;/dev/null)"
+    [ -n "$FPM_PID" ] &amp;&amp; kill -USR2 "$FPM_PID" 2&gt;/dev/null || true
+fi
+
+for pkg in /var/log/packages/&name;-*; do
+    [ -e "$pkg" ] || continue
+    removepkg "$(basename "$pkg")"
+done
+
+rm -rf "/usr/local/emhttp/plugins/&name;"
+
+echo ""
+echo " &name; wurde entfernt. Benutzereinstellungen in /boot/config/plugins/&name; blieben erhalten."
+echo ""
+</INLINE>
+</FILE>
+
+</PLUGIN>
