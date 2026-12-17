@@ -11,7 +11,7 @@ Modulare Theme-, Header- und Mobile-UX-Engine für das **Unraid WebGUI (Unraid 7
 
 ## Screenshots
 
-### Desktop-Dashboard (Obsidian Crimson)
+### Desktop-Dashboard (Eigenes Split-Banner-Theme)
 ![Desktop-Dashboard](docs/screenshots/desktop-dashboard.png)
 
 ### Einstellungs-UI — Presets & Module / Farben, Kontrast & Einheitliche Icons
