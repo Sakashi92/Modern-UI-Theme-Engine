@@ -148,6 +148,12 @@ Das Skript:
 
 ---
 
+## Hinweis zur Entwicklung
+
+Dieses Projekt wird mit Unterstützung von KI-Tools entwickelt. Alle Funktionen, Sicherheitsmaßnahmen und UI-Anpassungen werden dabei manuell geprüft und auf einem echten Unraid-7.3+-System getestet.
+
+---
+
 ## Lizenz
 
 Veröffentlicht unter der [MIT-Lizenz](LICENSE).

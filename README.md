@@ -148,6 +148,12 @@ The script:
 
 ---
 
+## Development Note
+
+This project is developed with the assistance of AI tools, with all features, security hardening, and UI changes manually reviewed and tested on a real Unraid 7.3+ system.
+
+---
+
 ## License
 
 Released under the [MIT License](LICENSE).
