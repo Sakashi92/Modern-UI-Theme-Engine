@@ -4,9 +4,6 @@
 
 Modular theme, header, and mobile UX engine for the **Unraid WebGUI (Unraid 7.3+)** — built as a security-hardened, bilingual plugin (**English & German**) focused on smartphone usability and clean, customizable presets.
 
-> [!NOTE]
-> **Transparency Note:** This project is in **version `0.1` (initial test release)** and was developed with AI assistance. Before deploying to production servers, testing on a dedicated Unraid test instance (including plugin updates, uninstallation, and reboots) is recommended.
-
 ---
 
 ## Screenshots
