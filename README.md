@@ -9,6 +9,24 @@ Modular theme, header, and mobile UX engine for the **Unraid WebGUI (Unraid 7.3+
 
 ---
 
+## Screenshots
+
+### Desktop Dashboard (Obsidian Crimson)
+![Desktop Dashboard](docs/screenshots/desktop-dashboard.png)
+
+### Settings UI — Presets & Modules / Colors, Contrast & Unified Icons
+| Presets & Modules | Colors, Contrast & Unified Icons |
+| :---: | :---: |
+| ![Settings Presets](docs/screenshots/desktop-settings.png) | ![Settings Colors & Style](docs/screenshots/desktop-colors.png) |
+
+### Unified Plugin Icons (`/Settings` & `/Tools`)
+![Unified Monochrome Plugin Icons](docs/screenshots/desktop-unified-icons.png)
+
+### Smartphone App Shell (`< 768px`)
+![Mobile App Shell Showcase](docs/screenshots/mobile-showcase.png)
+
+---
+
 ## Installation for Testers
 
 1. **Release asset on GitHub:** Ensure `build/modern.theme.engine-0.1-x86_64-1.txz` is attached to release tag `0.1` in [Sakashi92/Modern-UI-Theme-Engine](https://github.com/Sakashi92/Modern-UI-Theme-Engine).
