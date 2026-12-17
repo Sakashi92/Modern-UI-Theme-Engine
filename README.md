@@ -1,64 +1,66 @@
+**Language:** English · [Deutsch](README.de.md)
+
 # Modern UI & Theme Engine (`modern.theme.engine`) — Version `0.1`
 
-Modulare Theme-, Header- und Mobile-UX-Engine für das **Unraid WebGUI (Unraid 7.3+)** — entwickelt als sicherheitsgehärtetes, zweisprachiges Plugin (**Deutsch & Englisch**) mit vollständigem Fokus auf Smartphone-Bedienbarkeit und sauberen, konfigurierbaren Presets.
+Modular theme, header, and mobile UX engine for the **Unraid WebGUI (Unraid 7.3+)** — built as a security-hardened, bilingual plugin (**English & German**) focused on smartphone usability and clean, customizable presets.
 
 > [!NOTE]
-> **Transparenz-Hinweis:** Dieses Projekt befindet sich in **Version `0.1` (Test-Release)** und wurde mit KI-Unterstützung entwickelt. Vor dem Einsatz auf Produktivsystemen wird empfohlen, das Plugin zunächst auf einer Unraid-Testinstanz (inklusive Update-, Deinstallations- und Reboot-Check) zu prüfen.
+> **Transparency Note:** This project is in **version `0.1` (initial test release)** and was developed with AI assistance. Before deploying to production servers, testing on a dedicated Unraid test instance (including plugin updates, uninstallation, and reboots) is recommended.
 
 ---
 
-## Installation für Tester
+## Installation for Testers
 
-1. **Release-Asset auf GitHub:** Im Repository [Sakashi92/Modern-UI-Theme-Engine](https://github.com/Sakashi92/Modern-UI-Theme-Engine) unter Tag `0.1` das Paket `build/modern.theme.engine-0.1-x86_64-1.txz` als Release-Asset anhängen.
-2. **In Unraid installieren:** Im WebGUI unter **Plugins → Plugin installieren** diese URL einfügen:
+1. **Release asset on GitHub:** Ensure `build/modern.theme.engine-0.1-x86_64-1.txz` is attached to release tag `0.1` in [Sakashi92/Modern-UI-Theme-Engine](https://github.com/Sakashi92/Modern-UI-Theme-Engine).
+2. **Install in Unraid:** Open **Plugins → Install Plugin** in the Unraid WebGUI and paste:
    ```text
    https://raw.githubusercontent.com/Sakashi92/Modern-UI-Theme-Engine/main/modern.theme.engine.plg
    ```
 
-Nach der Installation stehen alle Einstellungen unter **Einstellungen → Modern UI & Theme Engine** (bzw. **Settings → Modern UI & Theme Engine**) bereit.
+After installation, open **Settings → Modern UI & Theme Engine** (or **Einstellungen → Modern UI & Theme Engine**).
 
 ---
 
-## Architektur: 5 unabhängige Module
+## Architecture: 5 Independent Modules
 
-Jedes Modul lässt sich einzeln aktivieren oder deaktivieren:
+Each module can be toggled independently:
 
-| Modul | Key | Aufgabe | Dateien |
+| Module | Key | Purpose | Files |
 | :--- | :--- | :--- | :--- |
-| **Core Theme & Charts** | `MOD_THEME` | Dark-UI-Styling für Core-WebGUI, globale Hinweis-Banner (`.upgrade_notice` / `.ca_element_notice`) & Plugins (CA `/Apps`, Compose, User Scripts, UD, LXC, SweetAlert2, Shadowbox) sowie Chart.js-Theme-Anpassung | [`styles/tokens.css`](source/usr/local/emhttp/plugins/modern.theme.engine/styles/tokens.css), [`styles/theme-core.css`](source/usr/local/emhttp/plugins/modern.theme.engine/styles/theme-core.css), [`styles/theme-plugins.css`](source/usr/local/emhttp/plugins/modern.theme.engine/styles/theme-plugins.css), [`scripts/theme-charts.js`](source/usr/local/emhttp/plugins/modern.theme.engine/scripts/theme-charts.js) |
-| **Header & Banner Builder** | `MOD_HEADER` | 4 Header-Modi (`stock`, `gradient`, `image`, `split`), konfigurierbare Höhe & Abdunklung, Logo-Einfärbung sowie optionales Wasserzeichen (`off`, `geometric`, `custom`) | [`ModernThemeBootstrap.page`](source/usr/local/emhttp/plugins/modern.theme.engine/ModernThemeBootstrap.page) |
-| **Mobile App Shell** | `MOD_MOBILE` | Isoliertes Smartphone-Layout (`@media (max-width: 767px)`): Bottom-Navigation (4 frei wählbare Slots + „Mehr“-Drawer), Sticky AppBar, Karten-Tabellen, Touch-Action-Sheets, Nchan Scroll-Guard & Live-Tbody-Patcher | [`styles/mobile.css`](source/usr/local/emhttp/plugins/modern.theme.engine/styles/mobile.css), [`scripts/mobile-tables.js`](source/usr/local/emhttp/plugins/modern.theme.engine/scripts/mobile-tables.js), [`scripts/mobile-shell.js`](source/usr/local/emhttp/plugins/modern.theme.engine/scripts/mobile-shell.js) |
-| **UX Polish** | `MOD_UX` | Smart Sticky Auto-Scroll in Update-/Log-Modals (`pre#swaltext`) & einheitliche Dashboard-Tile-Header-Kontrollen (`×` rechts ausgerichtet) | [`scripts/ux-polish.js`](source/usr/local/emhttp/plugins/modern.theme.engine/scripts/ux-polish.js) |
-| **Login-Seite (Opt-in)** | `MOD_LOGIN` | Standardmäßig **ausgeschaltet** (`0`). Erstellt `/etc/php.d/mte_login.ini` erst bei expliziter Aktivierung mit Konfliktprüfung gegen bestehende `auto_prepend_file`-Einträge | [`include/login_theme.php`](source/usr/local/emhttp/plugins/modern.theme.engine/include/login_theme.php) |
+| **Core Theme & Charts** | `MOD_THEME` | Dark UI styling for core WebGUI, global floating notices (`.upgrade_notice` / `.ca_element_notice`) & plugins (CA `/Apps`, Compose, User Scripts, UD, LXC, SweetAlert2, Shadowbox) plus Chart.js theming | [`styles/tokens.css`](source/usr/local/emhttp/plugins/modern.theme.engine/styles/tokens.css), [`styles/theme-core.css`](source/usr/local/emhttp/plugins/modern.theme.engine/styles/theme-core.css), [`styles/theme-plugins.css`](source/usr/local/emhttp/plugins/modern.theme.engine/styles/theme-plugins.css), [`scripts/theme-charts.js`](source/usr/local/emhttp/plugins/modern.theme.engine/scripts/theme-charts.js) |
+| **Header & Banner Builder** | `MOD_HEADER` | 4 header modes (`stock`, `gradient`, `image`, `split`), configurable height & overlay opacity, logo tinting, and optional watermark (`off`, `geometric`, `custom`) | [`ModernThemeBootstrap.page`](source/usr/local/emhttp/plugins/modern.theme.engine/ModernThemeBootstrap.page) |
+| **Mobile App Shell** | `MOD_MOBILE` | Isolated smartphone layout (`@media (max-width: 767px)`): bottom navigation (4 configurable slots + "More" drawer), sticky app top bar, card tables, touch action sheets, Nchan scroll guard & live tbody patcher | [`styles/mobile.css`](source/usr/local/emhttp/plugins/modern.theme.engine/styles/mobile.css), [`scripts/mobile-tables.js`](source/usr/local/emhttp/plugins/modern.theme.engine/scripts/mobile-tables.js), [`scripts/mobile-shell.js`](source/usr/local/emhttp/plugins/modern.theme.engine/scripts/mobile-shell.js) |
+| **UX Polish** | `MOD_UX` | Smart sticky auto-scroll in update/log modals (`pre#swaltext`) & unified dashboard tile header controls (aligned `×` close icons) | [`scripts/ux-polish.js`](source/usr/local/emhttp/plugins/modern.theme.engine/scripts/ux-polish.js) |
+| **Login Page (Opt-in)** | `MOD_LOGIN` | Disabled by default (`0`). Creates `/etc/php.d/mte_login.ini` only when explicitly enabled, with conflict detection against other `auto_prepend_file` directives | [`include/login_theme.php`](source/usr/local/emhttp/plugins/modern.theme.engine/include/login_theme.php) |
 
 ---
 
-## Eingebaute Presets & Mehrsprachigkeit
+## Built-in Presets & Multi-Language Support
 
-- **Zweisprachige Oberfläche (`Auto` / `DE` / `EN`)**: Erkennt automatisch die Unraid-Locale ([`include/i18n.php`](source/usr/local/emhttp/plugins/modern.theme.engine/include/i18n.php)) und bietet einen direkten Sprachumschalter im Einstellungs-Header. Alle Themes und Mobile-Funktionen arbeiten unabhängig von der gewählten Unraid-Sprache.
-- **6 neutrale Standard-Presets:**
-  - **Obsidian Crimson** (`obsidian_crimson`) — Anthrazit, Karminrot, Messing & Stahlblau (Standard)
-  - **Emerald Forge** (`emerald_forge`) — Anthrazit, Smaragd, Gold & Stahlblau
-  - **Nord Steel** (`nord_steel`) — Schiefergrau, Stahl-Cyan, Gold & Eisblau
-  - **OLED Pitch Black** (`oled_black`) — Reines Schwarz (`#000000` / `#0b0c0f`), Kobalt & Silber
-  - **Amber Carbon** (`amber_carbon`) — Carbon, klassisches Unraid-Amber & Sand
-  - **Clean Slate** (`clean_slate`) — Zurückhaltendes Neutral-Grau & Stahl
+- **Bilingual Settings & Mobile UI (`Auto` / `DE` / `EN`)**: Automatically detects Unraid's locale ([`include/i18n.php`](source/usr/local/emhttp/plugins/modern.theme.engine/include/i18n.php)) and includes a quick switcher in the settings header. All themes and mobile modules work regardless of the active Unraid WebGUI language.
+- **6 neutral built-in presets:**
+  - **Obsidian Crimson** (`obsidian_crimson`) — Anthracite, crimson red, brass gold & steel blue (Default)
+  - **Emerald Forge** (`emerald_forge`) — Anthracite, emerald green, gold & steel blue
+  - **Nord Steel** (`nord_steel`) — Slate gray, steel cyan, gold & ice blue
+  - **OLED Pitch Black** (`oled_black`) — Pitch black (`#000000` / `#0b0c0f`), cobalt & silver
+  - **Amber Carbon** (`amber_carbon`) — Carbon dark, classic Unraid amber & sand
+  - **Clean Slate** (`clean_slate`) — Restrained neutral slate gray & steel
 
 ---
 
-## Einstellungs-UI (4 Tabs)
+## Settings UI (4 Tabs)
 
-Unter [`ModernThemeEngine.page`](source/usr/local/emhttp/plugins/modern.theme.engine/ModernThemeEngine.page):
-1. **Presets & Module**: Preset-Karten, Modul-Schalter, Community-Presets (JSON v1 Export/Import inkl. optionaler Base64-Bilder sowie eigene gespeicherte Presets).
-2. **Farben & Stil**: 6 semantische Color-Picker mit Live-WCAG-Kontrastprüfung, Reset auf Preset-Farben, Ecken-Radius (`sharp | modern | soft`), HUD Glow (`off | subtle | medium`), Tabellen-Dichte (`compact | standard`) und **Einheitliche Icons** (`off | mono | accent`) für `/Settings` & `/Tools`.
-3. **Header & Banner**: Modus (`stock | gradient | image | split`), Höhe (`60–140 px`), Overlay (`0–80 %`), Logo-Tönung, Wasserzeichen (`off | geometric | custom`) und sicherer Bildupload (JPG/PNG/WebP max. 2 MB).
-4. **Mobile, UX & Sicherheit**: Konfiguration der 4 Bottom-Nav-Slots, UX-Schalter, Navbar Quick-Toggle (`SHOW_TOGGLE`), Opt-in-Login-Status inkl. Konflikterkennung sowie Notfall-Bypass-Link.
+Located at [`ModernThemeEngine.page`](source/usr/local/emhttp/plugins/modern.theme.engine/ModernThemeEngine.page):
+1. **Presets & Modules**: Preset cards, module toggles, Community Presets (JSON v1 export/import with optional embedded Base64 images, plus saved custom presets).
+2. **Colors & Style**: 6 semantic color pickers with live WCAG contrast check, preset color reset, corner radius (`sharp | modern | soft`), HUD glow (`off | subtle | medium`), table density (`compact | standard`), and **Unified Icons** (`off | mono | accent`) for `/Settings` & `/Tools`.
+3. **Header & Banner**: Mode (`stock | gradient | image | split`), height (`60–140 px`), overlay darkening (`0–80 %`), logo tint, watermark (`off | geometric | custom`), and hardened image upload (JPG/PNG/WebP max. 2 MB).
+4. **Mobile, UX & Security**: Configuration of the 4 bottom navigation slots, UX toggles, navbar quick-toggle (`SHOW_TOGGLE`), opt-in login status with conflict check, and emergency bypass link.
 
 ---
 
 ## JSON Preset Schema v1
 
-Beispiel siehe [`presets/obsidian-crimson.json`](presets/obsidian-crimson.json):
+Example in [`presets/obsidian-crimson.json`](presets/obsidian-crimson.json):
 
 ```json
 {
@@ -89,60 +91,48 @@ Beispiel siehe [`presets/obsidian-crimson.json`](presets/obsidian-crimson.json):
 }
 ```
 
-*(Optional unterstützt Schema v1 ein `assets`-Objekt mit Base64-Daten-URIs für `banner_bg`, `banner_center` und `watermark`.)*
+*(Schema v1 optionally supports an `assets` object containing Base64 data URIs for `banner_bg`, `banner_center`, and `watermark`.)*
 
 ---
 
-## Notfall-Bypass (`?notheme=1`)
+## Emergency Bypass (`?notheme=1`)
 
-Sollte ein benutzerdefiniertes Preset oder CSS Darstellungsprobleme verursachen, genügt ein Aufruf von:
+If a custom preset or CSS rule causes display issues, append `?notheme=1` to any Unraid URL:
 
 ```text
 https://<server-ip>/Dashboard?notheme=1
 https://<server-ip>/Settings/ModernThemeEngine?notheme=1
 ```
 
-Dadurch werden Theme-, Header-, Mobile- und UX-Assets für den aktuellen Request komplett übersprungen, während die Einstellungsseite voll bedienbar bleibt.
+All theme, header, mobile, and UX assets are skipped for that request while the plugin settings page remains fully accessible.
 
 ---
 
-## Sicherheitsarchitektur
+## Security Architecture
 
-- **Keine Shell-Aufrufe in PHP**: Null Verwendung von `exec`, `shell_exec`, `system`, `passthru`, `popen`, `proc_open`, `eval` oder `unserialize`. PHP-FPM-Reload erfolgt direkt per `posix_kill(SIGUSR2)`.
-- **Strikte Allowlists & Atomares Schreiben**: Alle Config-Werte werden vor dem Schreiben über `mte_sanitize_config()` gegen feste Listen/Hex-Regex/Bereiche validiert und atomar via Temp-Datei + `rename()` gespeichert.
-- **CSRF Defense-in-Depth**: Jeder Schreib-Endpunkt erzwingt `POST` und prüft Unraids `csrf_terminate`.
-- **Upload-Härtung (Kein SVG)**: Akzeptiert ausschließlich JPG, PNG und WebP bis maximal 2 MB nach Prüfung per `finfo` + `getimagesizefromstring()`. Auslieferung über Allowlist-Streamer mit `X-Content-Type-Options: nosniff`.
-- **Opt-in Login Hook**: `/etc/php.d/mte_login.ini` wird nicht durch das `.txz`-Paket installiert, sondern nur bei aktiviertem `MOD_LOGIN="1"` (ohne Konflikte mit fremden `auto_prepend_file`-Direktiven) erzeugt und bei Deaktivierung oder Deinstallation sofort entfernt.
+- **Zero Shell Calls in PHP**: No `exec`, `shell_exec`, `system`, `passthru`, `popen`, `proc_open`, `eval`, or `unserialize`. PHP-FPM reloads directly via `posix_kill(SIGUSR2)`.
+- **Strict Allowlists & Atomic Writes**: Every configuration value is validated by `mte_sanitize_config()` against strict enums, hex regexes, and numeric bounds, then written atomically via temp file + `rename()`.
+- **CSRF Defense-in-Depth**: All write endpoints enforce `POST` and verify Unraid's `csrf_terminate`.
+- **Upload Hardening (No SVG)**: Accepts only JPG, PNG, and WebP up to 2 MB, verified via `finfo` + `getimagesizefromstring()`, and served through an allowlisted streamer with `X-Content-Type-Options: nosniff`.
+- **Opt-in Login Hook**: `/etc/php.d/mte_login.ini` is not shipped inside the `.txz` archive; it is written only when `MOD_LOGIN="1"` is enabled without `auto_prepend_file` conflicts and removed immediately upon disabling or uninstalling.
 
 ---
 
-## Lokales Release-Packaging
+## Local Release Packaging
 
-Unter Windows (benötigt PowerShell + Python 3):
+On Windows (requires PowerShell + Python 3):
 
 ```powershell
 .\scripts\build-release.ps1 -Version "0.1"
 ```
 
-Das Skript:
-1. Aktualisiert `MTE_PLUGIN_VERSION` in `include/config.php`.
-2. Erstellt ein deterministisches Slackware-`.txz` unter `build/modern.theme.engine-<Version>-x86_64-1.txz` (`root/root`, LF-Zeilenenden für Textdateien).
-3. Berechnet die SHA-256-Prüfsumme und trägt `version` sowie `<SHA256>` automatisch in [`modern.theme.engine.plg`](modern.theme.engine.plg) ein.
+The script:
+1. Updates `MTE_PLUGIN_VERSION` in `include/config.php`.
+2. Builds a deterministic Slackware `.txz` at `build/modern.theme.engine-<Version>-x86_64-1.txz` (`root/root`, LF line endings for text files).
+3. Computes SHA-256 and updates `version` and `<SHA256>` in [`modern.theme.engine.plg`](modern.theme.engine.plg).
 
 ---
 
-## Test-Checkliste
+## License
 
-- [ ] Frische Unraid-Instanz (7.3+): Installation über `.plg`, Prüfen der Standardkonfiguration (`MOD_LOGIN="0"`, `UI_LANG="auto"`).
-- [ ] Alle 4 Tabs in DE & EN testen (Presets, Custom Color + Contrast Meter, Einheitliche Icons, Bild-Upload, JSON-Export/Import inkl. Assets, Mobile Nav-Slots).
-- [ ] Desktop (`1440x900`) & Mobile (`390x844`): Dashboard, Main, Shares, Docker, VMs, LXC, Apps, Settings, Tools, Device/Boot-Pages.
-- [ ] Opt-in `MOD_LOGIN`: Aktivieren (`mte_login.ini` wird angelegt), `/login` prüfen, Deaktivieren (`mte_login.ini` wird entfernt).
-- [ ] `?notheme=1` Notfall-Bypass auf Dashboard und Einstellungsseite verifizieren.
-- [ ] Plugin-Update + Reboot-Test (Persistenz auf `/boot/config/plugins/modern.theme.engine/`).
-- [ ] Saubere Deinstallation (`Method="remove"`): Entfernt `/usr/local/emhttp/plugins/modern.theme.engine` und `/etc/php.d/mte_login.ini` rückstandslos.
-
----
-
-## Lizenz
-
-Veröffentlicht unter der [MIT-Lizenz](LICENSE).
+Released under the [MIT License](LICENSE).
