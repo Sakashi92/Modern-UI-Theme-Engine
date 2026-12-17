@@ -1,0 +1,43 @@
+name: "Share Community Preset (JSON v1) / Preset teilen"
+description: "Share your exported JSON v1 theme preset with the community / Eigenes Theme-Preset teilen"
+title: "[Preset]: "
+labels: ["preset"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Export your preset under **Settings → Modern UI & Theme Engine → Presets & Modules**.
+        **Note:** If your preset includes large Base64 header/watermark images and exceeds GitHub's issue length limit, export without embedded images and attach or link the banner image separately.
+
+  - type: input
+    id: preset_name
+    attributes:
+      label: "Preset Name"
+      placeholder: "e.g. Midnight Amber"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Short Description / Kurze Beschreibung"
+      description: "Briefly describe the color palette, intended vibe, and recommended header/icon settings."
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "Preview Screenshot / Vorschaubild"
+      description: "Drag & drop a screenshot of your preset in action (Dashboard or Settings)."
+    validations:
+      required: true
+
+  - type: textarea
+    id: preset_json
+    attributes:
+      label: "Exported JSON v1"
+      description: "Paste your exported preset JSON here."
+      render: json
+    validations:
+      required: true

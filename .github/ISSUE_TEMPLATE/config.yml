@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Documentation (English) & Emergency Bypass (?notheme=1)"
+    url: "https://github.com/Sakashi92/Modern-UI-Theme-Engine/blob/main/README.md"
+    about: "Installation instructions, module overview, and ?notheme=1 emergency bypass."
+  - name: "Dokumentation (Deutsch) & Notfall-Bypass (?notheme=1)"
+    url: "https://github.com/Sakashi92/Modern-UI-Theme-Engine/blob/main/README.de.md"
+    about: "Installationsanleitung, Modul-Übersicht und ?notheme=1 Notfall-Bypass."

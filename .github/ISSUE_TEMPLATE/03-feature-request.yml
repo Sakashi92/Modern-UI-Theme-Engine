@@ -1,0 +1,46 @@
+name: "Feature Request / Verbesserungsvorschlag"
+description: "Suggest a new feature, preset option, or mobile UX improvement / Neue Idee vorschlagen"
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature ideas and UX suggestions are welcome in **English or German** (**Deutsch oder Englisch**).
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Area / Bereich"
+      options:
+        - "Core Theme & Colors"
+        - "Header & Banner Builder"
+        - "Smartphone App Shell (< 768px)"
+        - "UX Polish"
+        - "Presets & JSON Import/Export"
+        - "3rd-Party Plugin Compatibility"
+        - "Other / Sonstiges"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Motivation / Welches Problem wird gelöst?"
+      description: "Explain the use case or pain point you want to improve."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposed Solution / Vorgeschlagene Lösung"
+      description: "Describe how you envision the feature or setting."
+    validations:
+      required: true
+
+  - type: textarea
+    id: mockups
+    attributes:
+      label: "Examples or Mockups / Beispiele oder Skizzen"
+      description: "Optional sketches, screenshots, or reference links."

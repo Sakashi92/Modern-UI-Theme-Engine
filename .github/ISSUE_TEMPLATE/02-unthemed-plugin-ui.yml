@@ -1,0 +1,76 @@
+name: "Unthemed Plugin / UI Glitch (Ungethemed / Darstellungsfehler)"
+description: "Report a 3rd-party plugin or Unraid page with styling or mobile layout issues / Darstellungs- oder Mobil-Fehler melden"
+title: "[UI / Plugin]: "
+labels: ["ui-glitch", "plugin-compat"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports in **English or German** (**Deutsch oder Englisch**) are both welcome.
+        Screenshots are essential for CSS and mobile layout fixes — please drag & drop them below.
+
+  - type: input
+    id: target_plugin
+    attributes:
+      label: "Plugin Name or Unraid Page / Betroffenes Plugin oder Seite"
+      placeholder: "e.g. Unassigned Devices, FolderView2, Community Applications, /Main"
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: "Unraid & MTE Version"
+      placeholder: "e.g. Unraid 7.3.3 / MTE 0.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: "Device / Viewport"
+      options:
+        - "Desktop (>= 768px)"
+        - "Mobile / Smartphone (< 768px)"
+        - "Both (Desktop & Mobile)"
+    validations:
+      required: true
+
+  - type: input
+    id: preset_and_icons
+    attributes:
+      label: "Active Preset & Icon Mode"
+      placeholder: "e.g. Obsidian Crimson, Unified Icons: Monochrome"
+
+  - type: checkboxes
+    id: glitch_type
+    attributes:
+      label: "Type of Visual Issue / Art des Problems"
+      options:
+        - label: "Bright/white background or unreadable text / Helle Fläche oder unlesbarer Text"
+        - label: "Horizontal scrolling or broken layout on mobile / Seitliches Scrollen oder Layout-Bruch am Handy"
+        - label: "Missing or misaligned icons/buttons / Verschobene Icons oder Buttons"
+        - label: "Missing or broken mobile action sheet (⋮) / Fehlendes ⋮-Menü am Handy"
+        - label: "Modal, popup, tooltip, or dropdown styling issue / Dialog- oder Dropdown-Fehler"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description / Beschreibung"
+      description: "Briefly explain where the visual glitch appears and how it behaves."
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Screenshots (Required / Erforderlich)"
+      description: "Drag & drop one or more screenshots showing the issue directly into this field."
+    validations:
+      required: true
+
+  - type: textarea
+    id: dom_hint
+    attributes:
+      label: "Optional CSS Selector / DevTools Hint"
+      description: "If you inspected the element in browser DevTools, feel free to share its class/ID or HTML snippet."

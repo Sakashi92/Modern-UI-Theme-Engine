@@ -1,0 +1,99 @@
+name: "Bug Report / Fehler melden"
+description: "Report a functional bug, JS error, scrolling glitch, or settings issue / Technischen Fehler melden"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write your report in **English or German** (**Deutsch oder Englisch**).
+        **Tip:** If the WebGUI becomes unusable, append `?notheme=1` to any Unraid URL (e.g. `/Dashboard?notheme=1`) to temporarily bypass all theme & mobile assets.
+
+  - type: input
+    id: plugin_version
+    attributes:
+      label: "Plugin Version"
+      placeholder: "e.g. 0.1"
+    validations:
+      required: true
+
+  - type: input
+    id: unraid_version
+    attributes:
+      label: "Unraid Version"
+      placeholder: "e.g. 7.3.3"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: "Device / Viewport"
+      options:
+        - "Desktop (>= 768px)"
+        - "Mobile / Smartphone (< 768px)"
+        - "Both (Desktop & Mobile)"
+    validations:
+      required: true
+
+  - type: input
+    id: browser_os
+    attributes:
+      label: "Browser & OS"
+      placeholder: "e.g. Chrome 131 on Windows 11 / Safari on iOS 18"
+    validations:
+      required: true
+
+  - type: input
+    id: affected_page
+    attributes:
+      label: "Affected Page / Betroffene Seite"
+      placeholder: "e.g. /Main, /Docker, /Apps, /Settings/ModernThemeEngine"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: active_modules
+    attributes:
+      label: "Active Modules / Aktive Module"
+      description: "Which modules or features were enabled when the issue occurred?"
+      options:
+        - label: "MOD_THEME (Core Theme & Charts)"
+        - label: "MOD_HEADER (Header & Banner Builder)"
+        - label: "MOD_MOBILE (Smartphone App Shell < 768px)"
+        - label: "MOD_UX (UX Polish)"
+        - label: "MOD_LOGIN (Opt-in Login Page)"
+        - label: "Unified Icons (Monochrome / Theme Accent)"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Bug Description / Fehlerbeschreibung"
+      description: "Describe what happened and what you expected instead."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to Reproduce / Schritte zum Nachstellen"
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Scroll / resize / save settings
+        4. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots_logs
+    attributes:
+      label: "Screenshots & Browser Console Errors / Screenshots & Konsole"
+      description: "Drag & drop screenshots here and paste any relevant F12 console or PHP errors (optional)."
+
+  - type: checkboxes
+    id: notheme_check
+    attributes:
+      label: "Emergency Bypass Check"
+      options:
+        - label: "I verified whether the issue disappears when appending ?notheme=1 to the URL / Mit ?notheme=1 gegengetestet"
