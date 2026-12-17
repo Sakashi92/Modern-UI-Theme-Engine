@@ -352,6 +352,7 @@ html.mte-active[data-mte-header="1"]:not([data-mte-header-mode="stock"]) #header
 
 /* Harmonize Header UNRAID Wordmark */
 html.mte-active[data-mte-header="1"] #header .uh-logo svg,
+html.mte-active[data-mte-header="1"] #header .unraid-header-boot-logo svg,
 html.mte-active[data-mte-header="1"] #header unraid-header-os-version svg {
     filter: var(--mte-logo-filter, none);
 }

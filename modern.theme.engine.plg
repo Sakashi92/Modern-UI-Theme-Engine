@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name      "modern.theme.engine">
 <!ENTITY author    "Patrick / Community Contributors">
-<!ENTITY version   "0.1">
+<!ENTITY version   "0.1.1">
 <!ENTITY launch    "Settings/ModernThemeEngine">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/Sakashi92/Modern-UI-Theme-Engine/main/modern.theme.engine.plg">
 <!ENTITY pkgURL    "https://github.com/Sakashi92/Modern-UI-Theme-Engine/releases/download/&version;/&name;-&version;-x86_64-1.txz">
@@ -61,7 +61,7 @@ fi
 <!-- Install Slackware TXZ package -->
 <FILE Name="/boot/config/plugins/&name;/&name;-&version;-x86_64-1.txz" Run="upgradepkg --install-new">
 <URL>&pkgURL;</URL>
-<SHA256>896a0040bb002b1686dea9f53722ce08985d911381269bffd845f1efe855b6ae</SHA256>
+<SHA256>e58b5a4cc20ac6090c5833e2b0df162f20e41583fa913db9a4f7c3167aaaadab</SHA256>
 </FILE>
 
 <!-- Post-install: Clean older packages safely and synchronize opt-in /etc/php.d/mte_login.ini -->

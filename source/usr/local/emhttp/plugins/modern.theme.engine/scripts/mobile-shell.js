@@ -265,7 +265,9 @@
     }
 
     function getServerInfo() {
-        var osHost = document.querySelector('unraid-header-os-version');
+        var osHost = document.querySelector('unraid-header-os-version')
+            || document.querySelector('#UnraidHeader .uh-version')
+            || document.querySelector('#header .unraid-header-boot-version');
         var versionText = '';
         var noticeText = '';
         var noticeHref = '';
@@ -299,6 +301,26 @@
             var spans = profileMeta.querySelectorAll('span');
             if (spans.length > 0) {
                 uptimeText = (spans[0].textContent || '').replace(/\s+/g, ' ').trim();
+            }
+        }
+        if (!uptimeText) {
+            var metaHost = document.querySelector('#UnraidHeader .uh-server-status')
+                || document.querySelector('#UnraidHeader .uh-meta-right');
+            if (metaHost) {
+                var metaSpans = metaHost.querySelectorAll('span');
+                for (var s = 0; s < metaSpans.length; s++) {
+                    var sTxt = (metaSpans[s].textContent || '').replace(/\s+/g, ' ').trim();
+                    if (sTxt && sTxt !== '•') {
+                        uptimeText = sTxt.split('•')[0].trim();
+                        break;
+                    }
+                }
+                if (!uptimeText) {
+                    var rawMeta = (metaHost.textContent || '').replace(/\s+/g, ' ').trim();
+                    if (rawMeta) {
+                        uptimeText = rawMeta.split('•')[0].trim();
+                    }
+                }
             }
         }
         return {
@@ -622,7 +644,7 @@
             openSheet(true);
         });
 
-        var profile = header.querySelector('unraid-user-profile');
+        var profile = header.querySelector('unraid-user-profile') || header.querySelector('unraid-header');
         if (profile && profile.parentElement === header) {
             header.insertBefore(btn, profile);
         } else {

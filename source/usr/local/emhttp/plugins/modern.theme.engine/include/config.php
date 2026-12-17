@@ -5,7 +5,7 @@
  */
 
 const MTE_PLUGIN_NAME    = 'modern.theme.engine';
-const MTE_PLUGIN_VERSION = '0.1';
+const MTE_PLUGIN_VERSION = '0.1.1';
 const MTE_CFG_DIR        = '/boot/config/plugins/modern.theme.engine';
 const MTE_CFG_FILE       = '/boot/config/plugins/modern.theme.engine/modern.theme.engine.cfg';
 const MTE_ASSETS_DIR     = '/boot/config/plugins/modern.theme.engine/assets';

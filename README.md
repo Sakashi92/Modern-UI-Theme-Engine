@@ -1,6 +1,6 @@
 **Language:** English · [Deutsch](README.de.md)
 
-# Modern UI & Theme Engine (`modern.theme.engine`) — Version `0.1`
+# Modern UI & Theme Engine (`modern.theme.engine`) — Version `0.1.1`
 
 Modular theme, header, and mobile UX engine for the **Unraid WebGUI (Unraid 7.3+)** — built as a security-hardened, bilingual plugin (**English & German**) focused on smartphone usability and clean, customizable presets.
 
@@ -26,7 +26,7 @@ Modular theme, header, and mobile UX engine for the **Unraid WebGUI (Unraid 7.3+
 
 ## Installation for Testers
 
-1. **Release asset on GitHub:** Ensure `build/modern.theme.engine-0.1-x86_64-1.txz` is attached to release tag `0.1` in [Sakashi92/Modern-UI-Theme-Engine](https://github.com/Sakashi92/Modern-UI-Theme-Engine).
+1. **Release asset on GitHub:** Ensure `build/modern.theme.engine-0.1.1-x86_64-1.txz` is attached to release tag `0.1.1` in [Sakashi92/Modern-UI-Theme-Engine](https://github.com/Sakashi92/Modern-UI-Theme-Engine).
 2. **Install in Unraid:** Open **Plugins → Install Plugin** in the Unraid WebGUI and paste:
    ```text
    https://raw.githubusercontent.com/Sakashi92/Modern-UI-Theme-Engine/main/modern.theme.engine.plg
@@ -138,7 +138,7 @@ All theme, header, mobile, and UX assets are skipped for that request while the 
 On Windows (requires PowerShell + Python 3):
 
 ```powershell
-.\scripts\build-release.ps1 -Version "0.1"
+.\scripts\build-release.ps1 -Version "0.1.1"
 ```
 
 The script:

@@ -169,18 +169,19 @@ html.mte-active[data-mte-mobile="1"] .mte-table-scroll > table {
 
     /* Sleek Single-Row Native Mobile App Top Bar */
     html.mte-active[data-mte-mobile="1"] #header,
-    html.mte-active[data-mte-mobile="1"]#header.image {
+    html.mte-active[data-mte-mobile="1"] #header.image,
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header {
         position: sticky;
         top: 0;
         z-index: 102 !important;
-        min-height: 54px;
+        min-height: 54px !important;
         height: 54px !important;
-        max-height: 54px;
+        max-height: 54px !important;
         padding: 0 10px !important;
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
-        gap: 8px;
+        gap: 8px !important;
         background: var(--mte-nav-bg, #101216) !important;
         background-image: none !important;
         border-bottom: 1px solid var(--mte-border, rgba(148, 155, 168, 0.16)) !important;
@@ -214,6 +215,77 @@ html.mte-active[data-mte-mobile="1"] .mte-table-scroll > table {
 
     html.mte-active[data-mte-mobile="1"] #header #UserProfile > div:first-child {
         display: none !important;
+    }
+
+    /* Unraid 7.4+ Consolidated Header (<unraid-header> / #UnraidHeader) in Mobile App Bar */
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header unraid-header {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-height: 0 !important;
+        height: auto !important;
+        align-self: center !important;
+        display: flex !important;
+        align-items: center !important;
+        margin-left: auto !important;
+    }
+
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader,
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header .unraid-header-shell {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 4px !important;
+        width: auto !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        background: transparent !important;
+    }
+
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header .unraid-header-boot,
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .unraid-banner-gradient-layer,
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-meta-right,
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-server-status,
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-logo-block,
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-logo,
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-version,
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-array-usage {
+        display: none !important;
+    }
+
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-nav-right {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 6px !important;
+        min-width: 0 !important;
+    }
+
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-name {
+        display: flex !important;
+        align-items: center !important;
+        max-width: 96px !important;
+        font-size: 1.25rem !important;
+        line-height: 1.2 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        gap: 2px !important;
+    }
+
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-actions [role="button"],
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-actions button {
+        min-height: 36px !important;
+        min-width: 36px !important;
     }
 
     html.mte-active[data-mte-mobile="1"] #mte-appbar-left {
@@ -2967,5 +3039,11 @@ html.mte-active[data-mte-mobile="1"] .mte-table-scroll > table {
     /* Hide Watermark on Mobile for Maximum Readability */
     html.mte-active[data-mte-mobile="1"][data-mte-watermark] body::after {
         display: none;
+    }
+}
+
+@media (max-width: 359px) {
+    html.mte-active[data-mte-mobile="1"] #header.unraid-consolidated-header #UnraidHeader .uh-name {
+        display: none !important;
     }
 }
